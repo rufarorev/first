@@ -13,6 +13,7 @@ Built with **Vite**, **React**, **TypeScript**, **Three.js** (`@react-three/fibe
 | First / Last slide | `Home` / `End` |
 | Fullscreen | `F` |
 | Speaker notes | `N` (press `Esc` to close) |
+| 5-minute countdown timer | `C` to start/pause, `Shift+C` to reset (auto-starts on Slide 2) |
 | Toggle Light / Dark mode | `T` (defaults to editorial Light Mode) |
 | Replay Slide 8 particle morph | `R` (on Slide 8) |
 | Direct slide link | Append `#1`–`#10` to the URL (kept in sync on refresh) |

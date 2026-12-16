@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { SLIDES, TOTAL_SLIDES } from '../data/slides'
 import type { PresentationTheme } from '../scene/Starfield'
+import { TalkTimer } from './TalkTimer'
 
 interface PresentationHudProps {
   slideIndex: number
@@ -59,6 +60,9 @@ export function PresentationHud({
           </span>
         </header>
       )}
+
+      {/* Clean 5-minute countdown timer (top-right) */}
+      <TalkTimer slideIndex={slideIndex} theme={theme} />
 
       {/* Speaker Notes overlay (toggle via 'N') */}
       <AnimatePresence>
@@ -143,7 +147,7 @@ export function PresentationHud({
                 )}
               </span>
               <span>
-                ← / → / Space: Navigate · F: Fullscreen · N: Notes · T: Theme
+                ← / → / Space: Navigate · C: Timer · N: Notes · T: Theme · F: Fullscreen
               </span>
             </div>
           </motion.aside>
