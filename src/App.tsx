@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   MobileBottomDock,
+  MobilePortraitGate,
   MobileTopBar,
   PresentationHud,
   SlideFrameChrome,
@@ -33,9 +34,9 @@ function useStageDimensions() {
   const { vw, vh } = dims
   const aspect = vw / Math.max(1, vh)
 
-  // Portrait / square screens get the portrait shell (top bar + 16:9 slide + landscape CTA / teleprompter dock)
+  // Portrait / square screens get the portrait gate (or teleprompter when Notes is enabled)
   const isPortraitShell = aspect < 1.32
-  // Landscape phones (<1024px wide) scale the 1280x720 UI cleanly to fill the landscape viewport without portrait docks
+  // Landscape phones (<1024px wide) scale the 1280x720 UI cleanly to fill the landscape viewport
   const isScaledUi = isPortraitShell || vw < 1024
 
   if (!isScaledUi) {
@@ -108,6 +109,21 @@ export default function App() {
 
   const { isPortraitShell, isScaledUi, stageW, stageH, uiScale } = useStageDimensions()
 
+  // Portrait phone default: show ONLY the clean Fullscreen Landscape button (no slide),
+  // with a discreet Presenter Teleprompter button to open portrait notes mode.
+  if (isPortraitShell && !notesOpen) {
+    return (
+      <div className="relative h-screen w-screen overflow-hidden">
+        <MobilePortraitGate
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenTeleprompter={toggleNotes}
+          onOpenLandscapeFullscreen={openLandscapeFullscreen}
+        />
+      </div>
+    )
+  }
+
   return (
     <div
       onClick={handleStageClick}
@@ -121,7 +137,7 @@ export default function App() {
         color: 'var(--text-primary)',
       }}
     >
-      {/* Mobile Portrait Top Action Bar floating cleanly OUTSIDE the 16:9 slide */}
+      {/* Mobile Portrait Teleprompter Top Bar */}
       {isPortraitShell && (
         <MobileTopBar
           slideIndex={slideIndex}
@@ -206,7 +222,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* Mobile Portrait Bottom Dock: Fullscreen Landscape button by default, or Teleprompter Speaker Notes */}
+      {/* Mobile Portrait Teleprompter Bottom Dock */}
       {isPortraitShell && (
         <MobileBottomDock
           slideIndex={slideIndex}
@@ -215,7 +231,6 @@ export default function App() {
           onPrev={prevSlide}
           onNext={nextSlide}
           onToggleNotes={toggleNotes}
-          onOpenLandscapeFullscreen={openLandscapeFullscreen}
         />
       )}
     </div>

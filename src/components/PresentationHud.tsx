@@ -350,7 +350,108 @@ export function MobileTopBar({
   )
 }
 
-/** Mobile / Portrait Bottom Companion Dock — Fullscreen Landscape CTA by default, or readable Speaker Notes when opened */
+/** Mobile Portrait Gate — clean full-screen prompt with Open Fullscreen Landscape button (no slide shown) + discreet Teleprompter button */
+export function MobilePortraitGate({
+  theme,
+  onToggleTheme,
+  onOpenTeleprompter,
+  onOpenLandscapeFullscreen,
+}: {
+  theme: PresentationTheme
+  onToggleTheme: () => void
+  onOpenTeleprompter: () => void
+  onOpenLandscapeFullscreen: () => Promise<boolean>
+}) {
+  const [rotateHint, setRotateHint] = useState(false)
+  const isLight = theme === 'light'
+
+  const handleLandscapeClick = async () => {
+    const locked = await onOpenLandscapeFullscreen()
+    if (!locked) {
+      setRotateHint(true)
+      window.setTimeout(() => setRotateHint(false), 4000)
+    }
+  }
+
+  return (
+    <div
+      id="mobile-portrait-gate"
+      data-no-slide-nav="true"
+      className="relative flex h-full w-full flex-col items-center justify-between px-6 py-8 text-center"
+      style={{ backgroundColor: 'var(--bg-canvas)' }}
+    >
+      {/* Top quiet header + theme toggle */}
+      <div className="flex w-full items-center justify-between">
+        <span
+          className="font-mono text-[10px] font-medium tracking-[0.22em] uppercase"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          GCI World · Final Lecture
+        </span>
+        <button
+          id="toggle-theme-btn"
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={`Switch to ${isLight ? 'dark' : 'light'} mode`}
+          className="hud-pill flex cursor-pointer items-center justify-center rounded-full p-2 shadow-sm transition"
+        >
+          {isLight ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+        </button>
+      </div>
+
+      {/* Center prompt: presentation title + prominent Fullscreen Landscape CTA */}
+      <div className="mx-auto flex w-full max-w-[340px] flex-col items-center">
+        <p className="slide-eyebrow mb-3 text-[11px]">Rufaro Mugabe</p>
+        <h1
+          className="font-display text-3xl leading-tight font-bold tracking-tight"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          One Dataset.
+          <br />
+          <span className="text-accent">A Thousand Possibilities.</span>
+        </h1>
+
+        <button
+          id="mobile-landscape-btn"
+          type="button"
+          onClick={handleLandscapeClick}
+          className="mt-9 flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl px-6 py-4 font-display text-base font-semibold shadow-lg transition active:scale-[0.98]"
+          style={{
+            backgroundColor: isLight ? '#0b1120' : '#22d3ee',
+            color: isLight ? '#ffffff' : '#05060a',
+          }}
+        >
+          <RotateCw className="h-4 w-4" />
+          <span>Open Fullscreen Landscape</span>
+        </button>
+
+        <p
+          className="mt-4 min-h-[20px] font-mono text-[11px]"
+          style={{
+            color: rotateHint ? 'var(--accent-primary-strong)' : 'var(--text-muted)',
+          }}
+        >
+          {rotateHint
+            ? 'Rotate your phone sideways to view fullscreen'
+            : 'Best experienced in landscape fullscreen'}
+        </p>
+      </div>
+
+      {/* Discreet bottom presenter-only teleprompter trigger */}
+      <button
+        id="open-teleprompter-btn"
+        type="button"
+        onClick={onOpenTeleprompter}
+        className="hud-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 font-mono text-[11px] font-medium opacity-75 transition hover:opacity-100"
+      >
+        <FileText className="h-3.5 w-3.5" />
+        <span>Presenter Teleprompter</span>
+      </button>
+    </div>
+  )
+}
+
+/** Mobile / Portrait Bottom Companion Dock — readable Speaker Notes + thumb-friendly Prev/Next in Teleprompter mode */
 export function MobileBottomDock({
   slideIndex,
   notesOpen,
@@ -358,38 +459,26 @@ export function MobileBottomDock({
   onPrev,
   onNext,
   onToggleNotes,
-  onOpenLandscapeFullscreen,
 }: Pick<
   PresentationHudProps,
   'slideIndex' | 'notesOpen' | 'theme' | 'onPrev' | 'onNext' | 'onToggleNotes'
-> & {
-  onOpenLandscapeFullscreen: () => Promise<boolean>
-}) {
-  const [rotateHint, setRotateHint] = useState(false)
+>) {
   const current = SLIDES[slideIndex]
   const next = SLIDES[slideIndex + 1]
   const formattedIndex = String(slideIndex + 1).padStart(2, '0')
   const formattedTotal = String(TOTAL_SLIDES).padStart(2, '0')
   const isLight = theme === 'light'
 
-  const handleLandscapeClick = async () => {
-    const locked = await onOpenLandscapeFullscreen()
-    if (!locked) {
-      setRotateHint(true)
-      window.setTimeout(() => setRotateHint(false), 3800)
-    }
-  }
-
   return (
     <div
       id="mobile-bottom-dock"
       data-no-slide-nav="true"
-      className="z-30 flex min-h-0 w-full flex-1 flex-col justify-between gap-3 px-4 pt-4 pb-5"
+      className="z-30 flex min-h-0 w-full flex-1 flex-col justify-between gap-3 px-4 pt-3 pb-4"
     >
-      {/* Center area below the 16:9 slide: either clean Landscape CTA (default for shared link) or Teleprompter Speaker Notes */}
-      <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto">
+      {/* Native-size, easily readable Speaker Notes card right below the 16:9 slide */}
+      <div className="min-h-0 flex-1 overflow-y-auto">
         <AnimatePresence mode="wait">
-          {notesOpen ? (
+          {notesOpen && (
             <motion.aside
               key={`notes-${slideIndex}`}
               initial={{ opacity: 0, y: 10 }}
@@ -397,7 +486,7 @@ export function MobileBottomDock({
               exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.22 }}
               aria-label="Speaker notes"
-              className="glass-card-highlight mx-auto my-auto flex w-full max-w-[600px] flex-col rounded-2xl p-4 select-text"
+              className="glass-card-highlight mx-auto flex w-full max-w-[600px] flex-col rounded-2xl p-4 select-text"
             >
               <div
                 className="flex items-center justify-between gap-2 border-b pb-2.5"
@@ -434,7 +523,7 @@ export function MobileBottomDock({
                   onClick={onToggleNotes}
                   className="cursor-pointer rounded-lg p-1"
                   style={{ color: 'var(--text-muted)' }}
-                  aria-label="Hide speaker notes"
+                  aria-label="Exit teleprompter"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -469,45 +558,6 @@ export function MobileBottomDock({
                 )}
               </div>
             </motion.aside>
-          ) : (
-            <motion.div
-              key="landscape-cta"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
-              className="mx-auto flex w-full max-w-[360px] flex-col items-center gap-3 text-center"
-            >
-              <button
-                id="mobile-landscape-btn"
-                type="button"
-                onClick={handleLandscapeClick}
-                className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl px-5 py-3.5 font-display text-sm font-semibold shadow-md transition active:scale-[0.98]"
-                style={{
-                  backgroundColor: isLight ? '#0b1120' : '#22d3ee',
-                  color: isLight ? '#ffffff' : '#05060a',
-                }}
-              >
-                <RotateCw className="h-4 w-4" />
-                <span>Open Fullscreen Landscape</span>
-              </button>
-
-              {rotateHint ? (
-                <p
-                  className="font-mono text-[11px] font-medium"
-                  style={{ color: 'var(--accent-primary-strong)' }}
-                >
-                  Rotate your phone sideways for fullscreen landscape
-                </p>
-              ) : (
-                <p
-                  className="text-xs"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  Swipe slide or use buttons below · Tap <span className="font-medium">Notes</span> for teleprompter
-                </p>
-              )}
-            </motion.div>
           )}
         </AnimatePresence>
       </div>
