@@ -111,7 +111,7 @@ export function TalkTimer({
       id="talk-timer"
       data-no-slide-nav="true"
       aria-label="5-minute talk countdown timer"
-      className="hud-pill fixed top-5 right-6 z-30 flex items-center gap-2.5 rounded-full px-3.5 py-1.5 opacity-75 shadow-sm transition-opacity duration-300 hover:opacity-100"
+      className="hud-pill absolute top-5 right-6 z-30 flex items-center gap-2.5 rounded-full px-3.5 py-1.5 opacity-75 shadow-sm transition-opacity duration-300 hover:opacity-100"
       style={
         isFinished
           ? { borderColor: isLight ? 'rgba(220, 38, 38, 0.45)' : 'rgba(251, 113, 133, 0.5)' }

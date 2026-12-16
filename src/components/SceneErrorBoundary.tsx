@@ -23,7 +23,7 @@ export class SceneErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div
-          className="pointer-events-none fixed inset-0"
+          className="pointer-events-none absolute inset-0"
           style={{
             backgroundColor: 'var(--bg-canvas)',
           }}

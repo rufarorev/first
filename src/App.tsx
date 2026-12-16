@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { PresentationHud } from './components/PresentationHud'
 import { SceneErrorBoundary } from './components/SceneErrorBoundary'
 import { SlideDeckContent } from './components/SlideDeckContent'
@@ -8,10 +8,54 @@ import type { PresentationTheme } from './scene/Starfield'
 // Lazy-load the heavy WebGL / Three.js scene for fast initial paint
 const PresentationScene = lazy(() => import('./scene/PresentationScene'))
 
+const VIRTUAL_W = 1280
+const VIRTUAL_H = 720
+
+function useStageDimensions() {
+  const [dims, setDims] = useState(() => ({
+    vw: typeof window !== 'undefined' ? window.innerWidth : VIRTUAL_W,
+    vh: typeof window !== 'undefined' ? window.innerHeight : VIRTUAL_H,
+  }))
+
+  useEffect(() => {
+    const onResize = () => {
+      setDims({ vw: window.innerWidth, vh: window.innerHeight })
+    }
+    window.addEventListener('resize', onResize, { passive: true })
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  const { vw, vh } = dims
+  const aspect = vw / Math.max(1, vh)
+  // Desktop widescreen uses native full viewport; portrait/narrow mobile locks to 16:9 fit-to-width
+  const isLetterboxed = vw < 1024 || aspect < 1.32
+
+  if (!isLetterboxed) {
+    return {
+      isLetterboxed: false,
+      stageW: vw,
+      stageH: vh,
+      uiScale: 1,
+    }
+  }
+
+  // Fit 16:9 stage cleanly to viewport width (and clamp to height if landscape narrow)
+  const stageW = Math.min(vw, vh * (16 / 9))
+  const stageH = stageW * (9 / 16)
+  const uiScale = stageW / VIRTUAL_W
+
+  return {
+    isLetterboxed: true,
+    stageW,
+    stageH,
+    uiScale,
+  }
+}
+
 function SceneFallback({ theme }: { theme: PresentationTheme }) {
   return (
     <div
-      className="pointer-events-none fixed inset-0"
+      className="pointer-events-none absolute inset-0"
       style={{
         background:
           theme === 'light'
@@ -40,52 +84,86 @@ export default function App() {
     handleStageClick,
   } = usePresentationNav()
 
+  const { isLetterboxed, stageW, stageH, uiScale } = useStageDimensions()
+
   return (
     <div
       onClick={handleStageClick}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative h-screen w-screen overflow-hidden"
+      className="relative flex h-screen w-screen items-center justify-center overflow-hidden"
       style={{
-        backgroundColor: 'var(--bg-canvas)',
+        backgroundColor: isLetterboxed ? 'var(--letterbox-bg)' : 'var(--bg-canvas)',
         color: 'var(--text-primary)',
       }}
     >
-      {/* Persistent morphing 3D Three.js background scene */}
-      <SceneErrorBoundary>
-        <Suspense fallback={<SceneFallback theme={theme} />}>
-          <PresentationScene
+      {/* 16:9 presentation stage (full viewport on desktop, fitted to width on portrait mobile) */}
+      <div
+        id="presentation-stage"
+        className="relative overflow-hidden"
+        style={{
+          width: isLetterboxed ? `${stageW}px` : '100vw',
+          height: isLetterboxed ? `${stageH}px` : '100vh',
+          backgroundColor: 'var(--bg-canvas)',
+          boxShadow: isLetterboxed
+            ? theme === 'light'
+              ? '0 24px 60px -18px rgba(15, 23, 42, 0.22)'
+              : '0 24px 60px -18px rgba(0, 0, 0, 0.85)'
+            : undefined,
+        }}
+      >
+        {/* Persistent morphing 3D Three.js scene at native 16:9 pixel size */}
+        <SceneErrorBoundary>
+          <Suspense fallback={<SceneFallback theme={theme} />}>
+            <PresentationScene
+              slideIndex={slideIndex}
+              reducedMotion={reducedMotion}
+              theme={theme}
+            />
+          </Suspense>
+        </SceneErrorBoundary>
+
+        {/* Subtle studio vignette & fine paper/film grain */}
+        <div className="bg-vignette pointer-events-none absolute inset-0 z-[1]" />
+        <div className="bg-grain pointer-events-none absolute inset-0 z-[2]" />
+
+        {/* Slide typography & HUD layer: native 1:1 on desktop, proportionally scaled 1280×720 on mobile */}
+        <div
+          className="stage-ui-container absolute top-0 left-0 z-10"
+          style={
+            isLetterboxed
+              ? {
+                  width: `${VIRTUAL_W}px`,
+                  height: `${VIRTUAL_H}px`,
+                  transform: `scale(${uiScale})`,
+                  transformOrigin: 'top left',
+                }
+              : {
+                  width: '100%',
+                  height: '100%',
+                }
+          }
+        >
+          <SlideDeckContent
             slideIndex={slideIndex}
+            direction={direction}
             reducedMotion={reducedMotion}
             theme={theme}
           />
-        </Suspense>
-      </SceneErrorBoundary>
 
-      {/* Subtle studio vignette & fine paper/film grain */}
-      <div className="bg-vignette pointer-events-none fixed inset-0 z-[1]" />
-      <div className="bg-grain pointer-events-none fixed inset-0 z-[2]" />
-
-      {/* Active slide typography & frosted editorial cards */}
-      <SlideDeckContent
-        slideIndex={slideIndex}
-        direction={direction}
-        reducedMotion={reducedMotion}
-        theme={theme}
-      />
-
-      {/* Minimal HUD: progress bar, counter, theme toggle, speaker notes, fullscreen */}
-      <PresentationHud
-        slideIndex={slideIndex}
-        notesOpen={notesOpen}
-        isFullscreen={isFullscreen}
-        theme={theme}
-        onPrev={prevSlide}
-        onNext={nextSlide}
-        onToggleNotes={toggleNotes}
-        onToggleTheme={toggleTheme}
-        onToggleFullscreen={toggleFullscreen}
-      />
+          <PresentationHud
+            slideIndex={slideIndex}
+            notesOpen={notesOpen}
+            isFullscreen={isFullscreen}
+            theme={theme}
+            onPrev={prevSlide}
+            onNext={nextSlide}
+            onToggleNotes={toggleNotes}
+            onToggleTheme={toggleTheme}
+            onToggleFullscreen={toggleFullscreen}
+          />
+        </div>
+      </div>
     </div>
   )
 }

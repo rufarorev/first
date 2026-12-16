@@ -11,6 +11,7 @@
 [data-theme="light"] {
   color-scheme: light;
   --bg-canvas: #f6f7f9;
+  --letterbox-bg: #e7ebf0;
   --text-primary: #0b1120;
   --text-secondary: #334155;
   --text-muted: #64748b;
@@ -69,6 +70,7 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --bg-canvas: #05060a;
+  --letterbox-bg: #020306;
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
@@ -170,11 +172,15 @@ body,
   mix-blend-mode: overlay;
 }
 
-/* Presentation Display Typography — guaranteed >= 56px at 1920x1080 */
+.stage-ui-container {
+  container-type: size;
+}
+
+/* Presentation Display Typography — guaranteed >= 56px at 1920x1080 and proportional in 16:9 mobile stage */
 .slide-h1-hero {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.85rem, 4.7vw, 5.75rem);
+  font-size: clamp(2.85rem, 4.7cqw, 5.75rem);
   line-height: 1.04;
   letter-spacing: -0.032em;
   color: var(--text-primary);
@@ -183,7 +189,7 @@ body,
 .slide-h1 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.5rem, 3.8vw, 4.75rem);
+  font-size: clamp(2.5rem, 3.8cqw, 4.75rem);
   line-height: 1.08;
   letter-spacing: -0.028em;
   color: var(--text-primary);
@@ -192,7 +198,7 @@ body,
 .slide-h1-compact {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.35rem, 3.25vw, 4.1rem);
+  font-size: clamp(2.35rem, 3.25cqw, 4.1rem);
   line-height: 1.12;
   letter-spacing: -0.025em;
   color: var(--text-primary);
@@ -200,7 +206,7 @@ body,
 
 .slide-eyebrow {
   font-family: var(--font-mono);
-  font-size: clamp(0.75rem, 0.9vw, 0.95rem);
+  font-size: clamp(0.75rem, 0.9cqw, 0.95rem);
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;

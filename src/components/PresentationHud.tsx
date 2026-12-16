@@ -47,7 +47,7 @@ export function PresentationHud({
     <>
       {/* Subtle running header on inner slides */}
       {slideIndex > 0 && slideIndex < TOTAL_SLIDES - 1 && (
-        <header className="pointer-events-none fixed top-6 left-[7vw] z-20 flex items-center gap-3 opacity-55">
+        <header className="pointer-events-none absolute top-6 left-[7cqw] z-20 flex items-center gap-3 opacity-55">
           <span
             className="h-1.5 w-1.5 rounded-full"
             style={{ backgroundColor: 'var(--accent-primary)' }}
@@ -74,7 +74,7 @@ export function PresentationHud({
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             aria-label="Speaker notes"
-            className="glass-card-highlight fixed right-6 bottom-14 left-6 z-40 mx-auto max-w-[920px] rounded-2xl p-6 select-text"
+            className="glass-card-highlight absolute right-6 bottom-14 left-6 z-40 mx-auto max-w-[920px] rounded-2xl p-6 select-text"
           >
             <div
               className="flex items-start justify-between gap-4 border-b pb-3"
@@ -158,7 +158,7 @@ export function PresentationHud({
       <nav
         data-no-slide-nav="true"
         aria-label="Presentation controls"
-        className="fixed right-6 bottom-4 z-30 flex items-center gap-2 opacity-65 transition-opacity duration-300 hover:opacity-100"
+        className="absolute right-6 bottom-4 z-30 flex items-center gap-2 opacity-65 transition-opacity duration-300 hover:opacity-100"
       >
         <div className="hud-pill flex items-center gap-1 rounded-full px-2 py-1">
           <button
@@ -200,7 +200,7 @@ export function PresentationHud({
           className="hud-pill flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1.5 font-mono text-[11px] transition hover:opacity-100"
         >
           {isLight ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
-          <span className="hidden sm:inline">T</span>
+          <span>T</span>
         </button>
 
         <button
@@ -220,7 +220,7 @@ export function PresentationHud({
           }
         >
           <FileText className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">N</span>
+          <span>N</span>
         </button>
 
         <button
@@ -236,7 +236,7 @@ export function PresentationHud({
           ) : (
             <Maximize2 className="h-3.5 w-3.5" />
           )}
-          <span className="hidden sm:inline">F</span>
+          <span>F</span>
         </button>
       </nav>
 
@@ -247,7 +247,7 @@ export function PresentationHud({
         aria-valuemax={TOTAL_SLIDES}
         aria-valuenow={slideIndex + 1}
         aria-label="Presentation progress"
-        className="pointer-events-none fixed right-0 bottom-0 left-0 z-30 h-[3px]"
+        className="pointer-events-none absolute right-0 bottom-0 left-0 z-30 h-[3px]"
         style={{ backgroundColor: 'var(--progress-track)' }}
       >
         <div

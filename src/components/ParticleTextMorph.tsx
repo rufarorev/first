@@ -105,10 +105,9 @@ export function ParticleTextMorph({ reducedMotion, theme }: ParticleTextMorphPro
     let rafId = 0
     let cancelled = false
 
-    const rect = container.getBoundingClientRect()
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    const width = Math.max(640, Math.round(rect.width))
-    const height = Math.max(220, Math.round(rect.height))
+    const width = Math.max(640, Math.round(container.offsetWidth))
+    const height = Math.max(220, Math.round(container.offsetHeight))
 
     canvas.width = Math.round(width * dpr)
     canvas.height = Math.round(height * dpr)
@@ -116,8 +115,7 @@ export function ParticleTextMorph({ reducedMotion, theme }: ParticleTextMorphPro
     if (!ctx) return
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-    const vw = window.innerWidth
-    const fontSize = Math.round(Math.max(40, Math.min(86, vw * 0.044)))
+    const fontSize = Math.round(Math.max(40, Math.min(86, width * 0.05)))
 
     const count = 1700
     const ptsA = sampleTextPoints(PHRASE_A, width, height, fontSize, count)
@@ -259,7 +257,7 @@ export function ParticleTextMorph({ reducedMotion, theme }: ParticleTextMorphPro
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="headline-legibility text-center font-display font-bold tracking-[-0.03em]"
               style={{
-                fontSize: 'clamp(2.5rem, 4.4vw, 5.35rem)',
+                fontSize: 'clamp(2.5rem, 4.4cqw, 5.35rem)',
                 lineHeight: 1.08,
                 color: 'var(--text-secondary)',
               }}
@@ -276,7 +274,7 @@ export function ParticleTextMorph({ reducedMotion, theme }: ParticleTextMorphPro
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="headline-legibility text-center font-display font-bold tracking-[-0.032em]"
               style={{
-                fontSize: 'clamp(2.5rem, 4.4vw, 5.35rem)',
+                fontSize: 'clamp(2.5rem, 4.4cqw, 5.35rem)',
                 lineHeight: 1.08,
                 color: 'var(--text-primary)',
               }}
