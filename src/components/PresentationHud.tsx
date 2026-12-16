@@ -6,9 +6,11 @@ import {
   Maximize2,
   Minimize2,
   Moon,
+  RotateCw,
   Sun,
   X,
 } from 'lucide-react'
+import { useState } from 'react'
 import { SLIDES, TOTAL_SLIDES } from '../data/slides'
 import type { PresentationTheme } from '../scene/Starfield'
 import { TalkTimer } from './TalkTimer'
@@ -348,7 +350,7 @@ export function MobileTopBar({
   )
 }
 
-/** Mobile / Portrait Bottom Companion Dock — readable Speaker Notes + thumb-friendly Prev/Next OUTSIDE the 16:9 slide */
+/** Mobile / Portrait Bottom Companion Dock — Fullscreen Landscape CTA by default, or readable Speaker Notes when opened */
 export function MobileBottomDock({
   slideIndex,
   notesOpen,
@@ -356,34 +358,46 @@ export function MobileBottomDock({
   onPrev,
   onNext,
   onToggleNotes,
+  onOpenLandscapeFullscreen,
 }: Pick<
   PresentationHudProps,
   'slideIndex' | 'notesOpen' | 'theme' | 'onPrev' | 'onNext' | 'onToggleNotes'
->) {
+> & {
+  onOpenLandscapeFullscreen: () => Promise<boolean>
+}) {
+  const [rotateHint, setRotateHint] = useState(false)
   const current = SLIDES[slideIndex]
   const next = SLIDES[slideIndex + 1]
   const formattedIndex = String(slideIndex + 1).padStart(2, '0')
   const formattedTotal = String(TOTAL_SLIDES).padStart(2, '0')
   const isLight = theme === 'light'
 
+  const handleLandscapeClick = async () => {
+    const locked = await onOpenLandscapeFullscreen()
+    if (!locked) {
+      setRotateHint(true)
+      window.setTimeout(() => setRotateHint(false), 3800)
+    }
+  }
+
   return (
     <div
       id="mobile-bottom-dock"
       data-no-slide-nav="true"
-      className="z-30 flex min-h-0 w-full flex-1 flex-col justify-between gap-3 px-4 pt-3 pb-4"
+      className="z-30 flex min-h-0 w-full flex-1 flex-col justify-between gap-3 px-4 pt-4 pb-5"
     >
-      {/* Native-size, easily readable Speaker Notes card right below the 16:9 slide */}
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      {/* Center area below the 16:9 slide: either clean Landscape CTA (default for shared link) or Teleprompter Speaker Notes */}
+      <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto">
         <AnimatePresence mode="wait">
-          {notesOpen && (
+          {notesOpen ? (
             <motion.aside
-              key={slideIndex}
+              key={`notes-${slideIndex}`}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.22 }}
               aria-label="Speaker notes"
-              className="glass-card-highlight mx-auto flex max-w-[600px] flex-col rounded-2xl p-4 select-text"
+              className="glass-card-highlight mx-auto my-auto flex w-full max-w-[600px] flex-col rounded-2xl p-4 select-text"
             >
               <div
                 className="flex items-center justify-between gap-2 border-b pb-2.5"
@@ -455,6 +469,45 @@ export function MobileBottomDock({
                 )}
               </div>
             </motion.aside>
+          ) : (
+            <motion.div
+              key="landscape-cta"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22 }}
+              className="mx-auto flex w-full max-w-[360px] flex-col items-center gap-3 text-center"
+            >
+              <button
+                id="mobile-landscape-btn"
+                type="button"
+                onClick={handleLandscapeClick}
+                className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl px-5 py-3.5 font-display text-sm font-semibold shadow-md transition active:scale-[0.98]"
+                style={{
+                  backgroundColor: isLight ? '#0b1120' : '#22d3ee',
+                  color: isLight ? '#ffffff' : '#05060a',
+                }}
+              >
+                <RotateCw className="h-4 w-4" />
+                <span>Open Fullscreen Landscape</span>
+              </button>
+
+              {rotateHint ? (
+                <p
+                  className="font-mono text-[11px] font-medium"
+                  style={{ color: 'var(--accent-primary-strong)' }}
+                >
+                  Rotate your phone sideways for fullscreen landscape
+                </p>
+              ) : (
+                <p
+                  className="text-xs"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Swipe slide or use buttons below · Tap <span className="font-medium">Notes</span> for teleprompter
+                </p>
+              )}
+            </motion.div>
           )}
         </AnimatePresence>
       </div>

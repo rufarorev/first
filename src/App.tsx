@@ -32,29 +32,44 @@ function useStageDimensions() {
 
   const { vw, vh } = dims
   const aspect = vw / Math.max(1, vh)
-  // Desktop widescreen uses native full viewport; portrait/narrow mobile locks to 16:9 fit-to-width
-  const isLetterboxed = vw < 1024 || aspect < 1.32
 
-  if (!isLetterboxed) {
+  // Portrait / square screens get the portrait shell (top bar + 16:9 slide + landscape CTA / teleprompter dock)
+  const isPortraitShell = aspect < 1.32
+  // Landscape phones (<1024px wide) scale the 1280x720 UI cleanly to fill the landscape viewport without portrait docks
+  const isScaledUi = isPortraitShell || vw < 1024
+
+  if (!isScaledUi) {
     return {
-      isLetterboxed: false,
+      isPortraitShell: false,
+      isScaledUi: false,
       stageW: vw,
       stageH: vh,
       uiScale: 1,
     }
   }
 
-  // Fit 16:9 stage cleanly to viewport width (clamped to available height if landscape phone)
-  const maxStageH = vh < 500 ? vh - 110 : vh * 0.55
-  const stageW = Math.min(vw, maxStageH * (16 / 9))
-  const stageH = stageW * (9 / 16)
-  const uiScale = stageW / VIRTUAL_W
+  if (isPortraitShell) {
+    const maxStageH = vh * 0.55
+    const stageW = Math.min(vw, maxStageH * (16 / 9))
+    const stageH = stageW * (9 / 16)
+    return {
+      isPortraitShell: true,
+      isScaledUi: true,
+      stageW,
+      stageH,
+      uiScale: stageW / VIRTUAL_W,
+    }
+  }
 
+  // Landscape mobile: fill maximum 16:9 area inside landscape viewport cleanly
+  const stageW = Math.min(vw, vh * (16 / 9))
+  const stageH = stageW * (9 / 16)
   return {
-    isLetterboxed: true,
+    isPortraitShell: false,
+    isScaledUi: true,
     stageW,
     stageH,
-    uiScale,
+    uiScale: stageW / VIRTUAL_W,
   }
 }
 
@@ -85,12 +100,13 @@ export default function App() {
     toggleNotes,
     toggleTheme,
     toggleFullscreen,
+    openLandscapeFullscreen,
     handleTouchStart,
     handleTouchEnd,
     handleStageClick,
   } = usePresentationNav()
 
-  const { isLetterboxed, stageW, stageH, uiScale } = useStageDimensions()
+  const { isPortraitShell, isScaledUi, stageW, stageH, uiScale } = useStageDimensions()
 
   return (
     <div
@@ -98,15 +114,15 @@ export default function App() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       className={`relative flex h-screen w-screen overflow-hidden ${
-        isLetterboxed ? 'flex-col items-center justify-between' : 'items-center justify-center'
+        isPortraitShell ? 'flex-col items-center justify-between' : 'items-center justify-center'
       }`}
       style={{
-        backgroundColor: isLetterboxed ? 'var(--letterbox-bg)' : 'var(--bg-canvas)',
+        backgroundColor: isScaledUi ? 'var(--letterbox-bg)' : 'var(--bg-canvas)',
         color: 'var(--text-primary)',
       }}
     >
-      {/* Mobile / Portrait Top Action Bar floating cleanly OUTSIDE the 16:9 slide */}
-      {isLetterboxed && (
+      {/* Mobile Portrait Top Action Bar floating cleanly OUTSIDE the 16:9 slide */}
+      {isPortraitShell && (
         <MobileTopBar
           slideIndex={slideIndex}
           notesOpen={notesOpen}
@@ -118,15 +134,15 @@ export default function App() {
         />
       )}
 
-      {/* 16:9 presentation stage (full viewport on desktop, fitted to width on portrait mobile) */}
+      {/* 16:9 presentation stage */}
       <div
         id="presentation-stage"
         className="relative shrink-0 overflow-hidden"
         style={{
-          width: isLetterboxed ? `${stageW}px` : '100vw',
-          height: isLetterboxed ? `${stageH}px` : '100vh',
+          width: isScaledUi ? `${stageW}px` : '100vw',
+          height: isScaledUi ? `${stageH}px` : '100vh',
           backgroundColor: 'var(--bg-canvas)',
-          boxShadow: isLetterboxed
+          boxShadow: isScaledUi
             ? theme === 'light'
               ? '0 16px 40px -16px rgba(15, 23, 42, 0.18)'
               : '0 16px 40px -16px rgba(0, 0, 0, 0.85)'
@@ -152,7 +168,7 @@ export default function App() {
         <div
           className="stage-ui-container absolute top-0 left-0 z-10"
           style={
-            isLetterboxed
+            isScaledUi
               ? {
                   width: `${VIRTUAL_W}px`,
                   height: `${VIRTUAL_H}px`,
@@ -172,7 +188,7 @@ export default function App() {
             theme={theme}
           />
 
-          {isLetterboxed ? (
+          {isPortraitShell ? (
             <SlideFrameChrome slideIndex={slideIndex} theme={theme} />
           ) : (
             <PresentationHud
@@ -190,8 +206,8 @@ export default function App() {
         </div>
       </div>
 
-      {/* Mobile / Portrait Bottom Companion Dock: readable Speaker Notes + thumb-friendly Prev/Next */}
-      {isLetterboxed && (
+      {/* Mobile Portrait Bottom Dock: Fullscreen Landscape button by default, or Teleprompter Speaker Notes */}
+      {isPortraitShell && (
         <MobileBottomDock
           slideIndex={slideIndex}
           notesOpen={notesOpen}
@@ -199,6 +215,7 @@ export default function App() {
           onPrev={prevSlide}
           onNext={nextSlide}
           onToggleNotes={toggleNotes}
+          onOpenLandscapeFullscreen={openLandscapeFullscreen}
         />
       )}
     </div>
