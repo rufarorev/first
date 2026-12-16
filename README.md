@@ -45,3 +45,5 @@ The `dist/` folder can be hosted on any static host:
 - **Vercel**: Connect the repository, set **Framework Preset** to `Vite`, **Build Command** to `npm run build`, and **Output Directory** to `dist`.
 - **Cloudflare Pages**: Connect the repository, set **Build command** to `npm run build`, and **Build output directory** to `dist`.
 - **Coolify**: Add a Static Site / Nixpacks resource with build command `npm run build` and publish directory `dist`.
+
+- **Firebase Hosting**: `npm run build`, then `npx firebase-tools login` and `npx firebase-tools init hosting` (keep the existing `firebase.json`, public dir `dist`), then `npx firebase-tools deploy --only hosting`.
