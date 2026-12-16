@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Editorial Light Mode (Default — crisp, architectural, zero dark-mode clichés) */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #f6f7f9;
+  --text-primary: #0b1120;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent-primary: #0284c7;
+  --accent-primary-strong: #0369a1;
+  --accent-secondary: #b45309;
+  --accent-rule: rgba(2, 132, 199, 0.55);
+
+  --card-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(248, 250, 252, 0.74) 100%
+  );
+  --card-border: rgba(15, 23, 42, 0.11);
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 14px 36px -14px rgba(15, 23, 42, 0.12),
+    0 2px 6px -1px rgba(15, 23, 42, 0.05);
+
+  --card-highlight-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(240, 249, 255, 0.9) 100%
+  );
+  --card-highlight-border: rgba(2, 132, 199, 0.55);
+  --card-highlight-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 20px 44px -14px rgba(2, 132, 199, 0.18),
+    0 4px 12px -2px rgba(15, 23, 42, 0.06);
+
+  --hud-pill-bg: rgba(255, 255, 255, 0.82);
+  --hud-pill-border: rgba(15, 23, 42, 0.12);
+  --hud-text: #1e293b;
+  --hud-text-muted: #64748b;
+
+  --veil-bg: radial-gradient(
+    ellipse 74% 74% at 50% 50%,
+    rgba(246, 247, 249, 0.88) 0%,
+    rgba(246, 247, 249, 0.45) 66%,
+    transparent 100%
+  );
+  --vignette-bg: radial-gradient(
+    ellipse 88% 82% at 50% 48%,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(241, 245, 249, 0.25) 70%,
+    rgba(226, 232, 240, 0.55) 100%
+  );
+  --headline-shadow: 0 2px 24px rgba(246, 247, 249, 0.92);
+  --accent-glow: none;
+  --progress-track: rgba(15, 23, 42, 0.08);
+  --progress-shadow: none;
+  --grain-opacity: 0.028;
+}
+
+/* Optional Dark Mode (toggle anytime via 'T') */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #05060a;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #22d3ee;
+  --accent-primary-strong: #67e8f9;
+  --accent-secondary: #fbbf24;
+  --accent-rule: rgba(34, 211, 238, 0.8);
+
+  --card-bg: linear-gradient(
+    145deg,
+    rgba(13, 20, 38, 0.72) 0%,
+    rgba(7, 10, 20, 0.62) 100%
+  );
+  --card-border: rgba(56, 189, 248, 0.22);
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 48px -12px rgba(0, 0, 0, 0.65),
+    0 0 28px -8px rgba(34, 211, 238, 0.14);
+
+  --card-highlight-bg: linear-gradient(
+    145deg,
+    rgba(14, 28, 48, 0.88) 0%,
+    rgba(8, 14, 28, 0.82) 100%
+  );
+  --card-highlight-border: rgba(34, 211, 238, 0.6);
+  --card-highlight-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 56px -12px rgba(0, 0, 0, 0.72),
+    0 0 42px -8px rgba(34, 211, 238, 0.3);
+
+  --hud-pill-bg: rgba(8, 12, 23, 0.78);
+  --hud-pill-border: rgba(255, 255, 255, 0.12);
+  --hud-text: #e2e8f0;
+  --hud-text-muted: #94a3b8;
+
+  --veil-bg: radial-gradient(
+    ellipse 74% 74% at 50% 50%,
+    rgba(5, 6, 10, 0.76) 0%,
+    rgba(5, 6, 10, 0.3) 66%,
+    transparent 100%
+  );
+  --vignette-bg: radial-gradient(
+    ellipse 85% 80% at 50% 48%,
+    rgba(10, 16, 32, 0.08) 0%,
+    rgba(5, 6, 10, 0.42) 68%,
+    rgba(5, 6, 10, 0.88) 100%
+  );
+  --headline-shadow: 0 4px 28px rgba(5, 6, 10, 0.85);
+  --accent-glow: 0 0 36px rgba(34, 211, 238, 0.3);
+  --progress-track: rgba(255, 255, 255, 0.07);
+  --progress-shadow: 0 0 12px rgba(34, 211, 238, 0.7), 0 0 24px rgba(56, 189, 248, 0.4);
+  --grain-opacity: 0.04;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+.bg-vignette {
+  background: var(--vignette-bg);
+}
+
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .bg-grain {
+  mix-blend-mode: overlay;
+}
+
+/* Presentation Display Typography — guaranteed >= 56px at 1920x1080 */
+.slide-h1-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.85rem, 4.7vw, 5.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  color: var(--text-primary);
+}
+
+.slide-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 3.8vw, 4.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: var(--text-primary);
+}
+
+.slide-h1-compact {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.35rem, 3.25vw, 4.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.slide-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 0.9vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-primary-strong);
+}
+
+@layer components {
+  .glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+  }
+
+  .glass-card-highlight {
+    background: var(--card-highlight-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1.5px solid var(--card-highlight-border);
+    box-shadow: var(--card-highlight-shadow);
+  }
+
+  .hud-pill {
+    background: var(--hud-pill-bg);
+    border: 1px solid var(--hud-pill-border);
+    color: var(--hud-text);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.text-accent {
+  color: var(--accent-primary);
+  text-shadow: var(--accent-glow);
+}
+
+.text-accent-secondary {
+  color: var(--accent-secondary);
+}
+
+.headline-legibility {
+  text-shadow: var(--headline-shadow);
+}
+
+.text-veil {
+  background: var(--veil-bg);
+}
+
+.progress-glow {
+  box-shadow: var(--progress-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
