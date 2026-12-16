@@ -25,7 +25,7 @@ export const SLIDES: readonly SlideMeta[] = [
   },
   {
     id: 3,
-    title: 'One dataset',
+    title: 'Experience with GCI World',
     shortLabel: '7,000+ participants. Employee Turnover.',
     pacing: '1:00 – 1:30',
     notes:

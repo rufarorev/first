@@ -304,13 +304,13 @@ export function SlideDeckContent({
           </div>
         )
 
-      /* 3. ONE DATASET */
+      /* 3. EXPERIENCE WITH GCI WORLD */
       case 2:
         return (
           <div className="flex h-full w-full items-center px-[7cqw]">
             <div className="max-w-[52cqw] min-w-[320px]">
               <motion.p variants={itemVariants} className="slide-eyebrow mb-5">
-                Same Rows. Same Columns.
+                Experience with GCI World
               </motion.p>
 
               <motion.h1
@@ -395,7 +395,7 @@ export function SlideDeckContent({
               variants={itemVariants}
               className="slide-h1 headline-legibility text-center"
             >
-              The Weekly Workflow
+              <span className="text-accent">Dzidzo SMS</span> Workflow
             </motion.h1>
 
             <motion.div
