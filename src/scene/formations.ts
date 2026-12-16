@@ -87,8 +87,8 @@ function buildSphereFormation(multicolour: boolean): FormationData {
   const tmpColor = new THREE.Color()
 
   const palette = [C_CYAN, C_AMBER, C_EMERALD, C_SKY, C_CORAL, C_ICE]
-  const radiusBase = multicolour ? 3.55 : 3.05
-  const offsetX = multicolour ? 0.0 : 2.15
+  const radiusBase = multicolour ? 3.55 : 2.55
+  const offsetX = multicolour ? 0.0 : 3.35
   const offsetY = multicolour ? 0.0 : 0.05
   const offsetZ = multicolour ? -0.4 : -0.35
 

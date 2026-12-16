@@ -142,7 +142,7 @@ function MorphingParticleCloud({
     const isOrbits = slideIndex === 6
     const isSpark = slideIndex === 8
 
-    const sphereCenterX = slideIndex === 9 ? 0.0 : 2.15
+    const sphereCenterX = slideIndex === 9 ? 0.0 : 3.35
     const sphereCenterZ = slideIndex === 9 ? -0.4 : -0.35
     const rotAngle = reducedMotion ? 0 : flowT * (slideIndex === 9 ? 0.14 : 0.11)
     const cosR = Math.cos(rotAngle)
