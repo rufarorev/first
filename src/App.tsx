@@ -209,12 +209,10 @@ export default function App() {
           ) : (
             <PresentationHud
               slideIndex={slideIndex}
-              notesOpen={notesOpen}
               isFullscreen={isFullscreen}
               theme={theme}
               onPrev={prevSlide}
               onNext={nextSlide}
-              onToggleNotes={toggleNotes}
               onToggleTheme={toggleTheme}
               onToggleFullscreen={toggleFullscreen}
             />

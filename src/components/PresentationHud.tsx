@@ -78,20 +78,16 @@ export function SlideFrameChrome({
   )
 }
 
-/** Desktop fullscreen HUD (floats unobtrusively inside the full-viewport stage) */
+/** Desktop & landscape fullscreen HUD (notes hidden — teleprompter lives on portrait mobile only) */
 export function PresentationHud({
   slideIndex,
-  notesOpen,
   isFullscreen,
   theme,
   onPrev,
   onNext,
-  onToggleNotes,
   onToggleTheme,
   onToggleFullscreen,
-}: PresentationHudProps) {
-  const current = SLIDES[slideIndex]
-  const next = SLIDES[slideIndex + 1]
+}: Omit<PresentationHudProps, 'notesOpen' | 'onToggleNotes'>) {
   const formattedIndex = String(slideIndex + 1).padStart(2, '0')
   const formattedTotal = String(TOTAL_SLIDES).padStart(2, '0')
   const isLight = theme === 'light'
@@ -102,96 +98,6 @@ export function PresentationHud({
 
       {/* Clean 5-minute countdown timer (top-right) */}
       <TalkTimer slideIndex={slideIndex} theme={theme} />
-
-      {/* Speaker Notes overlay (toggle via 'N') */}
-      <AnimatePresence>
-        {notesOpen && (
-          <motion.aside
-            data-no-slide-nav="true"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            aria-label="Speaker notes"
-            className="glass-card-highlight absolute right-6 bottom-14 left-6 z-40 mx-auto max-w-[920px] rounded-2xl p-6 select-text"
-          >
-            <div
-              className="flex items-start justify-between gap-4 border-b pb-3"
-              style={{ borderColor: 'var(--card-border)' }}
-            >
-              <div className="flex flex-wrap items-center gap-3">
-                <span
-                  className="rounded-md border px-2.5 py-0.5 font-mono text-xs font-semibold"
-                  style={{
-                    borderColor: isLight
-                      ? 'rgba(2, 132, 199, 0.35)'
-                      : 'rgba(34, 211, 238, 0.4)',
-                    backgroundColor: isLight
-                      ? 'rgba(2, 132, 199, 0.08)'
-                      : 'rgba(34, 211, 238, 0.15)',
-                    color: 'var(--accent-primary-strong)',
-                  }}
-                >
-                  SLIDE {formattedIndex} / {formattedTotal}
-                </span>
-                <span
-                  className="font-display text-sm font-semibold"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  {current.title}
-                </span>
-                <span className="text-accent-secondary font-mono text-xs font-medium">
-                  {current.pacing}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={onToggleNotes}
-                className="cursor-pointer rounded-lg p-1 transition hover:opacity-75"
-                style={{ color: 'var(--text-muted)' }}
-                aria-label="Close speaker notes"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <p
-              className="mt-4 text-[17px] leading-relaxed font-normal"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              {current.notes}
-            </p>
-
-            <div
-              className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3 font-mono text-[11px]"
-              style={{
-                borderColor: 'var(--card-border)',
-                color: 'var(--text-muted)',
-              }}
-            >
-              <span>
-                {next ? (
-                  <>
-                    NEXT:{' '}
-                    <span
-                      className="font-medium"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      {next.shortLabel}
-                    </span>
-                  </>
-                ) : (
-                  <span className="text-accent font-medium">FINAL SLIDE</span>
-                )}
-              </span>
-              <span>
-                ← / → / Space: Navigate · C: Timer · N: Notes · T: Theme · F: Fullscreen
-              </span>
-            </div>
-          </motion.aside>
-        )}
-      </AnimatePresence>
 
       {/* Quiet bottom-right controls + slide counter */}
       <nav
@@ -240,26 +146,6 @@ export function PresentationHud({
         >
           {isLight ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
           <span>T</span>
-        </button>
-
-        <button
-          id="toggle-notes-btn"
-          type="button"
-          onClick={onToggleNotes}
-          aria-label="Toggle speaker notes (N)"
-          title="Speaker notes (N)"
-          className="hud-pill flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1.5 font-mono text-[11px] transition"
-          style={
-            notesOpen
-              ? {
-                  borderColor: 'var(--accent-primary)',
-                  color: 'var(--accent-primary-strong)',
-                }
-              : undefined
-          }
-        >
-          <FileText className="h-3.5 w-3.5" />
-          <span>N</span>
         </button>
 
         <button
