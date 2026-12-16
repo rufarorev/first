@@ -10,7 +10,7 @@ import {
   Sun,
   X,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SLIDES, TOTAL_SLIDES } from '../data/slides'
 import type { PresentationTheme } from '../scene/Starfield'
 import { TalkTimer } from './TalkTimer'
@@ -350,7 +350,7 @@ export function MobileTopBar({
   )
 }
 
-/** Mobile Portrait Gate — clean full-screen prompt with Open Fullscreen Landscape button (no slide shown) + discreet Teleprompter button */
+/** Mobile Portrait Gate — clean full-screen prompt with Open Fullscreen Landscape button; long-press (750ms) opens Presenter Teleprompter */
 export function MobilePortraitGate({
   theme,
   onToggleTheme,
@@ -363,9 +363,46 @@ export function MobilePortraitGate({
   onOpenLandscapeFullscreen: () => Promise<boolean>
 }) {
   const [rotateHint, setRotateHint] = useState(false)
+  const [pressing, setPressing] = useState(false)
+  const holdTimerRef = useRef<number | null>(null)
+  const longPressTriggeredRef = useRef(false)
   const isLight = theme === 'light'
 
+  const clearHoldTimer = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current)
+      holdTimerRef.current = null
+    }
+    setPressing(false)
+  }
+
+  useEffect(() => {
+    return () => {
+      if (holdTimerRef.current !== null) {
+        window.clearTimeout(holdTimerRef.current)
+      }
+    }
+  }, [])
+
+  const handlePointerDown = () => {
+    longPressTriggeredRef.current = false
+    setPressing(true)
+    holdTimerRef.current = window.setTimeout(() => {
+      longPressTriggeredRef.current = true
+      holdTimerRef.current = null
+      setPressing(false)
+      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+        navigator.vibrate?.(25)
+      }
+      onOpenTeleprompter()
+    }, 750)
+  }
+
   const handleLandscapeClick = async () => {
+    if (longPressTriggeredRef.current) {
+      longPressTriggeredRef.current = false
+      return
+    }
     const locked = await onOpenLandscapeFullscreen()
     if (!locked) {
       setRotateHint(true)
@@ -414,11 +451,20 @@ export function MobilePortraitGate({
         <button
           id="mobile-landscape-btn"
           type="button"
+          onPointerDown={handlePointerDown}
+          onPointerUp={clearHoldTimer}
+          onPointerLeave={clearHoldTimer}
+          onPointerCancel={clearHoldTimer}
+          onContextMenu={(e) => e.preventDefault()}
           onClick={handleLandscapeClick}
-          className="mt-9 flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl px-6 py-4 font-display text-base font-semibold shadow-lg transition active:scale-[0.98]"
+          className={`mt-9 flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl px-6 py-4 font-display text-base font-semibold shadow-lg transition-transform duration-150 select-none ${
+            pressing ? 'scale-[0.97]' : 'active:scale-[0.98]'
+          }`}
           style={{
             backgroundColor: isLight ? '#0b1120' : '#22d3ee',
             color: isLight ? '#ffffff' : '#05060a',
+            touchAction: 'manipulation',
+            WebkitTouchCallout: 'none',
           }}
         >
           <RotateCw className="h-4 w-4" />
@@ -437,16 +483,8 @@ export function MobilePortraitGate({
         </p>
       </div>
 
-      {/* Discreet bottom presenter-only teleprompter trigger */}
-      <button
-        id="open-teleprompter-btn"
-        type="button"
-        onClick={onOpenTeleprompter}
-        className="hud-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 font-mono text-[11px] font-medium opacity-75 transition hover:opacity-100"
-      >
-        <FileText className="h-3.5 w-3.5" />
-        <span>Presenter Teleprompter</span>
-      </button>
+      {/* Balanced bottom spacer */}
+      <div className="h-6" aria-hidden="true" />
     </div>
   )
 }
