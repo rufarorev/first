@@ -136,8 +136,8 @@ function MorphingParticleCloud({
     const flowT = flowPhaseRef.current
 
     const isSphere = slideIndex === 0 || slideIndex === 9
-    const isCube = slideIndex === 1
-    const isProducts = slideIndex === 3
+    const isProducts = slideIndex === 1
+    const isCube = slideIndex === 2
     const isFlow = slideIndex === 4
     const isOrbits = slideIndex === 6
     const isSpark = slideIndex === 8

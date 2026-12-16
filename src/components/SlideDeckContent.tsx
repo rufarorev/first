@@ -161,111 +161,13 @@ export function SlideDeckContent({
                     </span>
                   </div>
                 </div>
-
-                <div
-                  className="mt-4 flex items-center justify-between gap-3 border-t pt-4"
-                  style={{ borderColor: 'var(--card-border)' }}
-                >
-                  <span
-                    className="font-mono text-[10px] tracking-[0.18em] uppercase"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    Flash Talk
-                  </span>
-                  <span
-                    className="font-display text-[clamp(1rem,1.25cqw,1.35rem)] font-semibold tracking-tight"
-                    style={{ color: 'var(--text-primary)' }}
-                  >
-                    One Dataset.{' '}
-                    <span className="text-accent">A Thousand Possibilities.</span>
-                  </span>
-                </div>
               </motion.div>
             </div>
           </div>
         )
 
-      /* 2. ONE DATASET */
+      /* 2. WHAT I'VE BEEN BUILDING */
       case 1:
-        return (
-          <div className="flex h-full w-full items-center px-[7cqw]">
-            <div className="max-w-[52cqw] min-w-[320px]">
-              <motion.p variants={itemVariants} className="slide-eyebrow mb-5">
-                01 · Same Rows. Same Columns.
-              </motion.p>
-
-              <motion.h1
-                variants={itemVariants}
-                className="slide-h1-hero headline-legibility"
-              >
-                <CountUp
-                  target={7000}
-                  suffix="+"
-                  durationMs={1450}
-                  reducedMotion={reducedMotion}
-                  className="text-accent"
-                />{' '}
-                <span className="block">participants.</span>
-              </motion.h1>
-
-              <motion.div
-                variants={itemVariants}
-                className="glass-card mt-10 inline-flex flex-col gap-2 rounded-2xl px-7 py-5"
-              >
-                <span className="slide-eyebrow text-xs">One shared dataset</span>
-                <span
-                  className="font-display text-[clamp(1.5rem,2.3cqw,2.6rem)] font-semibold tracking-tight"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  Employee Turnover
-                </span>
-              </motion.div>
-            </div>
-          </div>
-        )
-
-      /* 3. KEY LESSON */
-      case 2:
-        return (
-          <div className="flex h-full w-full flex-col justify-start px-[7cqw] pt-[8.5cqh]">
-            <div className="max-w-[60cqw]">
-              <motion.p variants={itemVariants} className="slide-eyebrow mb-4">
-                Key Lesson
-              </motion.p>
-
-              <motion.h1
-                variants={itemVariants}
-                className="slide-h1-compact headline-legibility"
-              >
-                We can share the same data and still come up with{' '}
-                <span className="text-accent">completely new ideas</span> for our
-                communities.
-              </motion.h1>
-            </div>
-
-            <motion.div
-              variants={itemVariants}
-              className="mt-auto mb-[10cqh] max-w-[26rem]"
-            >
-              <div
-                className="glass-card inline-flex items-center gap-3 rounded-xl px-5 py-3 text-sm font-medium"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: 'var(--accent-primary)' }}
-                />
-                <span>
-                  1 dataset <span className="text-accent mx-1.5">→</span> 5 distinct
-                  business proposals
-                </span>
-              </div>
-            </motion.div>
-          </div>
-        )
-
-      /* 4. WHAT I'VE BEEN BUILDING */
-      case 3:
         return (
           <div className="flex h-full w-full items-center px-[7cqw]">
             <div className="w-full max-w-[50cqw] min-w-[340px]">
@@ -399,6 +301,85 @@ export function SlideDeckContent({
                 </div>
               </motion.div>
             </div>
+          </div>
+        )
+
+      /* 3. ONE DATASET */
+      case 2:
+        return (
+          <div className="flex h-full w-full items-center px-[7cqw]">
+            <div className="max-w-[52cqw] min-w-[320px]">
+              <motion.p variants={itemVariants} className="slide-eyebrow mb-5">
+                Same Rows. Same Columns.
+              </motion.p>
+
+              <motion.h1
+                variants={itemVariants}
+                className="slide-h1-hero headline-legibility"
+              >
+                <CountUp
+                  target={7000}
+                  suffix="+"
+                  durationMs={1450}
+                  reducedMotion={reducedMotion}
+                  className="text-accent"
+                />{' '}
+                <span className="block">participants.</span>
+              </motion.h1>
+
+              <motion.div
+                variants={itemVariants}
+                className="glass-card mt-10 inline-flex flex-col gap-2 rounded-2xl px-7 py-5"
+              >
+                <span className="slide-eyebrow text-xs">One shared dataset</span>
+                <span
+                  className="font-display text-[clamp(1.5rem,2.3cqw,2.6rem)] font-semibold tracking-tight"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  Employee Turnover
+                </span>
+              </motion.div>
+            </div>
+          </div>
+        )
+
+      /* 4. KEY LESSON */
+      case 3:
+        return (
+          <div className="flex h-full w-full flex-col justify-start px-[7cqw] pt-[8.5cqh]">
+            <div className="max-w-[60cqw]">
+              <motion.p variants={itemVariants} className="slide-eyebrow mb-4">
+                Key Lesson
+              </motion.p>
+
+              <motion.h1
+                variants={itemVariants}
+                className="slide-h1-compact headline-legibility"
+              >
+                We can share the same data and still come up with{' '}
+                <span className="text-accent">completely new ideas</span> for our
+                communities.
+              </motion.h1>
+            </div>
+
+            <motion.div
+              variants={itemVariants}
+              className="mt-auto mb-[10cqh] max-w-[26rem]"
+            >
+              <div
+                className="glass-card inline-flex items-center gap-3 rounded-xl px-5 py-3 text-sm font-medium"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: 'var(--accent-primary)' }}
+                />
+                <span>
+                  1 dataset <span className="text-accent mx-1.5">→</span> 5 distinct
+                  business proposals
+                </span>
+              </div>
+            </motion.div>
           </div>
         )
 

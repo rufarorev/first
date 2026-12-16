@@ -50,12 +50,12 @@ export const PROPOSAL_NODES: readonly ProposalNode[] = [
 export const CAMERA_TARGETS: readonly CameraTarget[] = [
   // 1: Title — majestic data sphere slightly right of center
   { position: [0.0, 0.15, 8.6], lookAt: [0.25, 0.0, 0.0] },
-  // 2: One dataset — data cube / grid on the right
-  { position: [-0.35, 0.65, 8.1], lookAt: [0.35, -0.05, 0.0] },
-  // 3: Key lesson — branching beams to 5 proposal nodes
-  { position: [0.0, 0.25, 9.0], lookAt: [0.2, -0.35, 0.0] },
-  // 4: What I've been building — sleek dual-product sculpture on the clean right stage
+  // 2: What I've been building — sleek dual-product sculpture on the clean right stage
   { position: [0.0, 0.25, 9.2], lookAt: [0.0, 0.0, 0.0] },
+  // 3: One dataset — data cube / grid on the right
+  { position: [-0.35, 0.65, 8.1], lookAt: [0.35, -0.05, 0.0] },
+  // 4: Key lesson — branching beams to 5 proposal nodes
+  { position: [0.0, 0.25, 9.0], lookAt: [0.2, -0.35, 0.0] },
   // 5: Where GCI shows up — 3 glowing sequential rings
   { position: [0.0, 0.55, 9.1], lookAt: [0.0, -0.35, 0.0] },
   // 6: Our edge — rising bar/line chart from grid floor
@@ -698,9 +698,9 @@ export function getAllFormations(): FormationData[] {
   if (cachedFormations) return cachedFormations
   cachedFormations = [
     buildSphereFormation(false), // 1: Title
-    buildCubeGridFormation(), // 2: One dataset
-    buildBranchingFormation(), // 3: Key lesson
-    buildSchoolCampusFormation(), // 4: What I've been building
+    buildSchoolCampusFormation(), // 2: What I've been building (dual-product sculpture)
+    buildCubeGridFormation(), // 3: One dataset
+    buildBranchingFormation(), // 4: Key lesson
     buildFlowRingsFormation(), // 5: Where GCI shows up
     buildChartFloorFormation(), // 6: Our edge
     buildDualOrbitsFormation(), // 7: Just like GCI

@@ -41,7 +41,7 @@ function CubeFrameAccent({
   reducedMotion: boolean
   isLight: boolean
 }) {
-  const { groupRef, opacityRef } = useSlideVisibility(1, slideIndex)
+  const { groupRef, opacityRef } = useSlideVisibility(2, slideIndex)
   const meshRef = useRef<THREE.LineSegments>(null)
   const matRef = useRef<THREE.LineBasicMaterial>(null)
 
@@ -86,7 +86,7 @@ function ProposalBranchesAccent({
   reducedMotion: boolean
   isLight: boolean
 }) {
-  const { groupRef, opacityRef } = useSlideVisibility(2, slideIndex)
+  const { groupRef, opacityRef } = useSlideVisibility(3, slideIndex)
   const pulseRefs = useRef<(THREE.Mesh | null)[]>([])
 
   const curves = useMemo(() => {
@@ -113,7 +113,7 @@ function ProposalBranchesAccent({
     }
   })
 
-  const showLabels = slideIndex === 2
+  const showLabels = slideIndex === 3
 
   return (
     <group ref={groupRef}>
@@ -124,7 +124,7 @@ function ProposalBranchesAccent({
           color={isLight ? LIGHT_PROPOSAL_COLORS[i] : PROPOSAL_NODES[i].color}
           lineWidth={1.6}
           transparent
-          opacity={slideIndex === 2 ? (isLight ? 0.52 : 0.58) : 0}
+          opacity={slideIndex === 3 ? (isLight ? 0.52 : 0.58) : 0}
         />
       ))}
 
@@ -202,7 +202,7 @@ function CampusOutlineAccent({
   reducedMotion: boolean
   isLight: boolean
 }) {
-  const { groupRef, opacityRef } = useSlideVisibility(3, slideIndex)
+  const { groupRef, opacityRef } = useSlideVisibility(1, slideIndex)
   const orbitGroupRef = useRef<THREE.Group>(null)
   const matsRef = useRef<(THREE.MeshBasicMaterial | null)[]>([])
 

@@ -17,27 +17,27 @@ export const SLIDES: readonly SlideMeta[] = [
   },
   {
     id: 2,
-    title: 'One dataset',
-    shortLabel: '7,000+ participants. Employee Turnover.',
+    title: "What I've been building",
+    shortLabel: 'CTO, Afrainity Technologies',
     pacing: '0:30 – 1:00',
     notes:
-      'In my cohort, more than 7,000 of us worked from the same dataset on employee turnover. Same rows, same columns. And yet we came back with completely different business proposals. Some of us looked at who leaves, some at why, and some at how to stop it before it happens.',
+      "After GCI, I became CTO of Afrainity Technologies. We build two products: Mutumwa AI, a customer service platform, and Dzidzo SMS, a school management system for schools in Zimbabwe. Today I'll focus on Dzidzo. We're now scaling, the schools keep growing, and the number of students in our system keeps rising.",
   },
   {
     id: 3,
-    title: 'Key lesson',
-    shortLabel: 'Same data, completely new ideas',
+    title: 'One dataset',
+    shortLabel: '7,000+ participants. Employee Turnover.',
     pacing: '1:00 – 1:30',
     notes:
-      "That was the moment it clicked for me. We can all share the same data and still come up with completely new ideas for our communities. The data doesn't decide the outcome. The questions you ask it do. And that's a skill you now have.",
+      'To explain how GCI shaped how we build, let me take you back to my cohort. More than 7,000 of us worked from the same dataset on employee turnover. Same rows, same columns. And yet we came back with completely different business proposals. Some of us looked at who leaves, some at why, and some at how to stop it before it happens.',
   },
   {
     id: 4,
-    title: "What I've been building",
-    shortLabel: 'CTO, Afrainity Technologies',
+    title: 'Key lesson',
+    shortLabel: 'Same data, completely new ideas',
     pacing: '1:30 – 2:00',
     notes:
-      "After GCI, I became CTO of Afrainity Technologies. We build two products: Mutumwa AI, a customer service platform, and Dzidzo SMS, a school management system for schools in Zimbabwe. Today I'll focus on Dzidzo. We're now scaling, the schools keep growing, and the number of students in our system keeps rising.",
+      "That was the moment it clicked for me. We can all share the same data and still come up with completely new ideas for our communities. The data doesn't decide the outcome. The questions you ask it do. And that's a skill you now have.",
   },
   {
     id: 5,

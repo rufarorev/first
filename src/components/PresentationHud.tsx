@@ -353,12 +353,6 @@ export function MobilePortraitGate({
         >
           Harare Institute of Technology · GCI World Sept 2025
         </p>
-        <p
-          className="mt-1 font-display text-xs font-medium"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          One Dataset. A Thousand Possibilities.
-        </p>
 
         <button
           id="mobile-landscape-btn"
