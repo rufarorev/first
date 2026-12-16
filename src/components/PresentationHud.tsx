@@ -468,7 +468,7 @@ export function MobilePortraitGate({
           }}
         >
           <RotateCw className="h-4 w-4" />
-          <span>Open Fullscreen Landscape</span>
+          <span>Click to Open</span>
         </button>
 
         <p
