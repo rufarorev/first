@@ -66,117 +66,119 @@ export function SlideDeckContent({
 
   const renderSlide = () => {
     switch (slideIndex) {
-      /* 1. TITLE & SPEAKER INTRODUCTION */
+      /* 1. TITLE & SPEAKER INTRODUCTION: Me -> Afrainity -> Everything else */
       case 0:
         return (
           <div className="flex h-full w-full items-center px-[7cqw]">
-            <div className="max-w-[56cqw] min-w-[340px]">
+            <div className="max-w-[54cqw] min-w-[340px]">
               <motion.p variants={itemVariants} className="slide-eyebrow mb-5">
                 GCI World · Final Lecture · Alumni Flash Talk
               </motion.p>
 
-              <motion.h1
-                variants={itemVariants}
-                className="slide-h1-hero headline-legibility"
-              >
-                One Dataset.
-                <br />
-                <span className="text-accent">A Thousand Possibilities.</span>
-              </motion.h1>
-
+              {/* 1. About Me (Hero) */}
               <motion.div
                 variants={itemVariants}
-                className="glass-card mt-9 max-w-[660px] rounded-2xl p-6"
+                className="flex items-center gap-6"
               >
-                <div className="flex flex-row items-center gap-5">
-                  {/* Speaker Portrait */}
-                  <div
-                    className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border"
-                    style={{ borderColor: 'var(--card-border)' }}
+                <div
+                  className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border shadow-md"
+                  style={{ borderColor: 'var(--card-border)' }}
+                >
+                  <img
+                    src="/images/rufaro.png"
+                    alt="Rufaro Mugabe"
+                    className="h-full w-full scale-125 object-cover object-[50%_45%]"
+                  />
+                </div>
+
+                <h1 className="slide-h1-hero headline-legibility">
+                  Rufaro <span className="text-accent">Mugabe</span>
+                </h1>
+              </motion.div>
+
+              {/* 2. Followed by Afrainity Technologies */}
+              <motion.div
+                variants={itemVariants}
+                className="mt-6 flex items-center gap-4"
+              >
+                <span
+                  className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-black p-1.5 shadow-md"
+                  style={{
+                    border: isLight
+                      ? '1px solid rgba(15, 23, 42, 0.14)'
+                      : '1px solid rgba(255, 255, 255, 0.16)',
+                  }}
+                >
+                  <img
+                    src="/images/aft-logo.png"
+                    alt="Afrainity Technologies"
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+                <div>
+                  <p
+                    className="font-display text-[clamp(1.35rem,2.1cqw,2.35rem)] leading-tight font-bold tracking-tight"
+                    style={{ color: 'var(--text-primary)' }}
                   >
-                    <img
-                      src="/images/rufaro.png"
-                      alt="Rufaro Mugabe"
-                      className="h-full w-full scale-125 object-cover object-[50%_45%]"
-                    />
-                  </div>
+                    CTO, <span className="text-accent">Afrainity Technologies</span>
+                  </p>
+                </div>
+              </motion.div>
 
-                  {/* Speaker Identity & Affiliation */}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h2
-                        className="font-display text-[clamp(1.3rem,1.6cqw,1.8rem)] font-bold tracking-tight"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        Rufaro Mugabe
-                      </h2>
-                      <span
-                        className="rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase"
-                        style={{
-                          borderColor: isLight
-                            ? 'rgba(2, 132, 199, 0.35)'
-                            : 'rgba(34, 211, 238, 0.45)',
-                          backgroundColor: isLight
-                            ? 'rgba(2, 132, 199, 0.08)'
-                            : 'rgba(34, 211, 238, 0.14)',
-                          color: 'var(--accent-primary-strong)',
-                        }}
-                      >
-                        GCI World Alumnus
-                      </span>
-                    </div>
-
-                    <div className="mt-3.5 grid grid-cols-[1.35fr_0.9fr] gap-x-6 gap-y-2.5">
-                      <div>
-                        <span
-                          className="block font-mono text-[10px] tracking-[0.18em] uppercase"
-                          style={{ color: 'var(--text-muted)' }}
-                        >
-                          Current Affiliation
-                        </span>
-                        <span
-                          className="mt-0.5 block text-[clamp(0.88rem,1.02cqw,1.05rem)] font-medium"
-                          style={{ color: 'var(--text-primary)' }}
-                        >
-                          Harare Institute of Technology
-                        </span>
-                      </div>
-
-                      <div>
-                        <span
-                          className="block font-mono text-[10px] tracking-[0.18em] uppercase"
-                          style={{ color: 'var(--text-muted)' }}
-                        >
-                          GCI World Cohort
-                        </span>
-                        <span
-                          className="mt-0.5 block text-[clamp(0.88rem,1.02cqw,1.05rem)] font-semibold"
-                          style={{ color: 'var(--accent-secondary)' }}
-                        >
-                          September 2025
-                        </span>
-                      </div>
-                    </div>
-
-                    <div
-                      className="mt-3.5 flex items-center gap-2.5 border-t pt-3"
-                      style={{ borderColor: 'var(--card-border)' }}
+              {/* 3. Followed by everything else: Affiliation, GCI Cohort & Talk Theme */}
+              <motion.div
+                variants={itemVariants}
+                className="glass-card mt-8 max-w-[640px] rounded-2xl p-6"
+              >
+                <div className="grid grid-cols-[1.3fr_1fr] gap-x-6 gap-y-2.5">
+                  <div>
+                    <span
+                      className="block font-mono text-[10px] tracking-[0.18em] uppercase"
+                      style={{ color: 'var(--text-muted)' }}
                     >
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-md bg-black p-0.5">
-                        <img
-                          src="/images/aft-logo.png"
-                          alt="Afrainity Technologies"
-                          className="h-full w-full object-contain"
-                        />
-                      </span>
-                      <span
-                        className="text-sm font-medium tracking-tight"
-                        style={{ color: 'var(--text-secondary)' }}
-                      >
-                        CTO, Afrainity Technologies
-                      </span>
-                    </div>
+                      Current Affiliation
+                    </span>
+                    <span
+                      className="mt-1 block text-[clamp(0.95rem,1.08cqw,1.12rem)] font-semibold"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      Harare Institute of Technology
+                    </span>
                   </div>
+
+                  <div>
+                    <span
+                      className="block font-mono text-[10px] tracking-[0.18em] uppercase"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      GCI World Alumnus
+                    </span>
+                    <span
+                      className="mt-1 block text-[clamp(0.95rem,1.08cqw,1.12rem)] font-semibold"
+                      style={{ color: 'var(--accent-secondary)' }}
+                    >
+                      September 2025 Cohort
+                    </span>
+                  </div>
+                </div>
+
+                <div
+                  className="mt-4 flex items-center justify-between gap-3 border-t pt-4"
+                  style={{ borderColor: 'var(--card-border)' }}
+                >
+                  <span
+                    className="font-mono text-[10px] tracking-[0.18em] uppercase"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Flash Talk
+                  </span>
+                  <span
+                    className="font-display text-[clamp(1rem,1.25cqw,1.35rem)] font-semibold tracking-tight"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    One Dataset.{' '}
+                    <span className="text-accent">A Thousand Possibilities.</span>
+                  </span>
                 </div>
               </motion.div>
             </div>

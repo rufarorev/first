@@ -322,17 +322,43 @@ export function MobilePortraitGate({
         </button>
       </div>
 
-      {/* Center prompt: presentation title + prominent Fullscreen Landscape CTA */}
+      {/* Center prompt: Me -> Afrainity -> Everything else + Click to Open */}
       <div className="mx-auto flex w-full max-w-[340px] flex-col items-center">
-        <p className="slide-eyebrow mb-3 text-[11px]">Rufaro Mugabe</p>
         <h1
           className="font-display text-3xl leading-tight font-bold tracking-tight"
           style={{ color: 'var(--text-primary)' }}
         >
-          One Dataset.
-          <br />
-          <span className="text-accent">A Thousand Possibilities.</span>
+          Rufaro <span className="text-accent">Mugabe</span>
         </h1>
+
+        <div className="mt-3 flex items-center gap-2.5">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-black p-1 shadow-sm">
+            <img
+              src="/images/aft-logo.png"
+              alt="Afrainity Technologies"
+              className="h-full w-full object-contain"
+            />
+          </span>
+          <span
+            className="font-display text-sm font-semibold tracking-tight"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            CTO, Afrainity Technologies
+          </span>
+        </div>
+
+        <p
+          className="mt-2.5 text-xs"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          Harare Institute of Technology · GCI World Sept 2025
+        </p>
+        <p
+          className="mt-1 font-display text-xs font-medium"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          One Dataset. A Thousand Possibilities.
+        </p>
 
         <button
           id="mobile-landscape-btn"
