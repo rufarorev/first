@@ -16,6 +16,7 @@ const particleVertexShader = /* glsl */ `
   attribute vec3 aColor;
   uniform float uPixelRatio;
   uniform float uIsLight;
+  uniform float uScale;
   varying vec3 vColor;
   varying float vDepthAlpha;
 
@@ -25,7 +26,7 @@ const particleVertexShader = /* glsl */ `
     float dist = max(1.5, -mvPosition.z);
     vDepthAlpha = clamp(1.35 - dist * 0.045, 0.35, 1.0);
     float baseScale = uIsLight > 0.5 ? 44.0 : 52.0;
-    gl_PointSize = aSize * uPixelRatio * (baseScale / dist);
+    gl_PointSize = aSize * uPixelRatio * uScale * (baseScale / dist);
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -69,6 +70,7 @@ function MorphingParticleCloud({
 }) {
   const formations = useMemo(() => getAllFormations(), [])
   const pointsRef = useRef<THREE.Points>(null)
+  const size = useThree((s) => s.size)
 
   const { geometry, material, currentPositions, currentColors, currentSizes } = useMemo(() => {
     const initial = formations[0]
@@ -90,6 +92,7 @@ function MorphingParticleCloud({
       uniforms: {
         uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
         uIsLight: { value: 1 },
+        uScale: { value: 1 },
       },
     })
 
@@ -101,6 +104,10 @@ function MorphingParticleCloud({
       currentSizes: siz,
     }
   }, [formations])
+
+  useEffect(() => {
+    material.uniforms.uScale.value = Math.max(0.28, Math.min(1.15, size.width / 1440))
+  }, [material, size.width])
 
   useEffect(() => {
     const isLight = theme === 'light'

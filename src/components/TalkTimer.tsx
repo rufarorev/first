@@ -6,6 +6,7 @@ interface TalkTimerProps {
   slideIndex: number
   theme: PresentationTheme
   durationSeconds?: number
+  inline?: boolean
 }
 
 const DEFAULT_DURATION_SECONDS = 5 * 60 // 5-minute flash talk
@@ -14,6 +15,7 @@ export function TalkTimer({
   slideIndex,
   theme,
   durationSeconds = DEFAULT_DURATION_SECONDS,
+  inline = false,
 }: TalkTimerProps) {
   const [remaining, setRemaining] = useState<number>(durationSeconds)
   const [running, setRunning] = useState<boolean>(false)
@@ -111,7 +113,11 @@ export function TalkTimer({
       id="talk-timer"
       data-no-slide-nav="true"
       aria-label="5-minute talk countdown timer"
-      className="hud-pill absolute top-5 right-6 z-30 flex items-center gap-2.5 rounded-full px-3.5 py-1.5 opacity-75 shadow-sm transition-opacity duration-300 hover:opacity-100"
+      className={`hud-pill flex items-center gap-2.5 rounded-full px-3.5 py-1.5 shadow-sm transition-opacity duration-300 ${
+        inline
+          ? 'relative opacity-100'
+          : 'absolute top-5 right-6 z-30 opacity-75 hover:opacity-100'
+      }`}
       style={
         isFinished
           ? { borderColor: isLight ? 'rgba(220, 38, 38, 0.45)' : 'rgba(251, 113, 133, 0.5)' }

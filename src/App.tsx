@@ -1,5 +1,10 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { PresentationHud } from './components/PresentationHud'
+import {
+  MobileBottomDock,
+  MobileTopBar,
+  PresentationHud,
+  SlideFrameChrome,
+} from './components/PresentationHud'
 import { SceneErrorBoundary } from './components/SceneErrorBoundary'
 import { SlideDeckContent } from './components/SlideDeckContent'
 import { usePresentationNav } from './hooks/usePresentationNav'
@@ -39,8 +44,9 @@ function useStageDimensions() {
     }
   }
 
-  // Fit 16:9 stage cleanly to viewport width (and clamp to height if landscape narrow)
-  const stageW = Math.min(vw, vh * (16 / 9))
+  // Fit 16:9 stage cleanly to viewport width (clamped to available height if landscape phone)
+  const maxStageH = vh < 500 ? vh - 110 : vh * 0.55
+  const stageW = Math.min(vw, maxStageH * (16 / 9))
   const stageH = stageW * (9 / 16)
   const uiScale = stageW / VIRTUAL_W
 
@@ -91,24 +97,39 @@ export default function App() {
       onClick={handleStageClick}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative flex h-screen w-screen items-center justify-center overflow-hidden"
+      className={`relative flex h-screen w-screen overflow-hidden ${
+        isLetterboxed ? 'flex-col items-center justify-between' : 'items-center justify-center'
+      }`}
       style={{
         backgroundColor: isLetterboxed ? 'var(--letterbox-bg)' : 'var(--bg-canvas)',
         color: 'var(--text-primary)',
       }}
     >
+      {/* Mobile / Portrait Top Action Bar floating cleanly OUTSIDE the 16:9 slide */}
+      {isLetterboxed && (
+        <MobileTopBar
+          slideIndex={slideIndex}
+          notesOpen={notesOpen}
+          isFullscreen={isFullscreen}
+          theme={theme}
+          onToggleNotes={toggleNotes}
+          onToggleTheme={toggleTheme}
+          onToggleFullscreen={toggleFullscreen}
+        />
+      )}
+
       {/* 16:9 presentation stage (full viewport on desktop, fitted to width on portrait mobile) */}
       <div
         id="presentation-stage"
-        className="relative overflow-hidden"
+        className="relative shrink-0 overflow-hidden"
         style={{
           width: isLetterboxed ? `${stageW}px` : '100vw',
           height: isLetterboxed ? `${stageH}px` : '100vh',
           backgroundColor: 'var(--bg-canvas)',
           boxShadow: isLetterboxed
             ? theme === 'light'
-              ? '0 24px 60px -18px rgba(15, 23, 42, 0.22)'
-              : '0 24px 60px -18px rgba(0, 0, 0, 0.85)'
+              ? '0 16px 40px -16px rgba(15, 23, 42, 0.18)'
+              : '0 16px 40px -16px rgba(0, 0, 0, 0.85)'
             : undefined,
         }}
       >
@@ -127,7 +148,7 @@ export default function App() {
         <div className="bg-vignette pointer-events-none absolute inset-0 z-[1]" />
         <div className="bg-grain pointer-events-none absolute inset-0 z-[2]" />
 
-        {/* Slide typography & HUD layer: native 1:1 on desktop, proportionally scaled 1280×720 on mobile */}
+        {/* Slide typography layer: native 1:1 on desktop, proportionally scaled 1280×720 on mobile */}
         <div
           className="stage-ui-container absolute top-0 left-0 z-10"
           style={
@@ -151,19 +172,35 @@ export default function App() {
             theme={theme}
           />
 
-          <PresentationHud
-            slideIndex={slideIndex}
-            notesOpen={notesOpen}
-            isFullscreen={isFullscreen}
-            theme={theme}
-            onPrev={prevSlide}
-            onNext={nextSlide}
-            onToggleNotes={toggleNotes}
-            onToggleTheme={toggleTheme}
-            onToggleFullscreen={toggleFullscreen}
-          />
+          {isLetterboxed ? (
+            <SlideFrameChrome slideIndex={slideIndex} theme={theme} />
+          ) : (
+            <PresentationHud
+              slideIndex={slideIndex}
+              notesOpen={notesOpen}
+              isFullscreen={isFullscreen}
+              theme={theme}
+              onPrev={prevSlide}
+              onNext={nextSlide}
+              onToggleNotes={toggleNotes}
+              onToggleTheme={toggleTheme}
+              onToggleFullscreen={toggleFullscreen}
+            />
+          )}
         </div>
       </div>
+
+      {/* Mobile / Portrait Bottom Companion Dock: readable Speaker Notes + thumb-friendly Prev/Next */}
+      {isLetterboxed && (
+        <MobileBottomDock
+          slideIndex={slideIndex}
+          notesOpen={notesOpen}
+          theme={theme}
+          onPrev={prevSlide}
+          onNext={nextSlide}
+          onToggleNotes={toggleNotes}
+        />
+      )}
     </div>
   )
 }

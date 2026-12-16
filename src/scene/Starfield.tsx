@@ -1,4 +1,4 @@
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 
@@ -16,13 +16,14 @@ const starVertexShader = /* glsl */ `
   attribute float aAlpha;
   uniform float uPixelRatio;
   uniform float uTime;
+  uniform float uScale;
   varying float vAlpha;
 
   void main() {
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     float twinkle = 0.78 + 0.22 * sin(uTime * 1.1 + position.x * 1.7 + position.y * 2.3);
     vAlpha = aAlpha * twinkle;
-    gl_PointSize = aSize * uPixelRatio * (105.0 / max(1.0, -mvPosition.z));
+    gl_PointSize = aSize * uPixelRatio * uScale * (105.0 / max(1.0, -mvPosition.z));
     gl_Position = projectionMatrix * mvPosition;
   }
 `
@@ -49,6 +50,7 @@ const starFragmentShader = /* glsl */ `
 
 export function Starfield({ reducedMotion, theme }: StarfieldProps) {
   const pointsRef = useRef<THREE.Points>(null)
+  const size = useThree((s) => s.size)
 
   const { geometry, material } = useMemo(() => {
     const positions = new Float32Array(STAR_COUNT * 3)
@@ -87,11 +89,16 @@ export function Starfield({ reducedMotion, theme }: StarfieldProps) {
         uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
         uTime: { value: 0 },
         uIsLight: { value: 1 },
+        uScale: { value: 1 },
       },
     })
 
     return { geometry: geo, material: mat }
   }, [])
+
+  useEffect(() => {
+    material.uniforms.uScale.value = Math.max(0.28, Math.min(1.15, size.width / 1440))
+  }, [material, size.width])
 
   useEffect(() => {
     const isLight = theme === 'light'

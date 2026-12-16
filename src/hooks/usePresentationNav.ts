@@ -13,7 +13,10 @@ function parseHashToSlideIndex(): number {
 export function usePresentationNav() {
   const [slideIndex, setSlideIndex] = useState<number>(() => parseHashToSlideIndex())
   const [direction, setDirection] = useState<number>(1)
-  const [notesOpen, setNotesOpen] = useState<boolean>(false)
+  const [notesOpen, setNotesOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false
+    return window.innerWidth < 1024 && window.innerWidth < window.innerHeight
+  })
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
   const [theme, setTheme] = useState<PresentationTheme>('light')
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
