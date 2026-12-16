@@ -66,13 +66,13 @@ export function SlideDeckContent({
 
   const renderSlide = () => {
     switch (slideIndex) {
-      /* 1. TITLE */
+      /* 1. TITLE & SPEAKER INTRODUCTION */
       case 0:
         return (
           <div className="flex h-full w-full items-center px-[7vw]">
-            <div className="max-w-[58vw] min-w-[320px]">
-              <motion.p variants={itemVariants} className="slide-eyebrow mb-6">
-                GCI World · Final Lecture
+            <div className="max-w-[56vw] min-w-[340px]">
+              <motion.p variants={itemVariants} className="slide-eyebrow mb-5">
+                GCI World · Final Lecture · Alumni Flash Talk
               </motion.p>
 
               <motion.h1
@@ -86,30 +86,95 @@ export function SlideDeckContent({
 
               <motion.div
                 variants={itemVariants}
-                className="mt-10 h-px w-24"
-                style={{
-                  background:
-                    'linear-gradient(to right, var(--accent-rule), transparent)',
-                }}
-              />
-
-              <motion.div
-                variants={itemVariants}
-                className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[clamp(1rem,1.25vw,1.35rem)] font-normal tracking-tight"
-                style={{ color: 'var(--text-secondary)' }}
+                className="glass-card mt-9 max-w-[660px] rounded-2xl p-5 sm:p-6"
               >
-                <span
-                  className="font-semibold"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  Rufaro Mugabe
-                </span>
-                <span className="text-accent opacity-70">·</span>
-                <span>Harare Institute of Technology</span>
-                <span className="text-accent opacity-70">·</span>
-                <span style={{ color: 'var(--text-muted)' }}>
-                  GCI World, September 2025 cohort
-                </span>
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                  {/* Speaker Portrait */}
+                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border sm:h-28 sm:w-28" style={{ borderColor: 'var(--card-border)' }}>
+                    <img
+                      src="/images/rufaro.png"
+                      alt="Rufaro Mugabe"
+                      className="h-full w-full scale-125 object-cover object-[50%_45%]"
+                    />
+                  </div>
+
+                  {/* Speaker Identity & Affiliation */}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h2
+                        className="font-display text-[clamp(1.3rem,1.6vw,1.8rem)] font-bold tracking-tight"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        Rufaro Mugabe
+                      </h2>
+                      <span
+                        className="rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase"
+                        style={{
+                          borderColor: isLight
+                            ? 'rgba(2, 132, 199, 0.35)'
+                            : 'rgba(34, 211, 238, 0.45)',
+                          backgroundColor: isLight
+                            ? 'rgba(2, 132, 199, 0.08)'
+                            : 'rgba(34, 211, 238, 0.14)',
+                          color: 'var(--accent-primary-strong)',
+                        }}
+                      >
+                        GCI World Alumnus
+                      </span>
+                    </div>
+
+                    <div className="mt-3.5 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-[1.35fr_0.9fr]">
+                      <div>
+                        <span
+                          className="block font-mono text-[10px] tracking-[0.18em] uppercase"
+                          style={{ color: 'var(--text-muted)' }}
+                        >
+                          Current Affiliation
+                        </span>
+                        <span
+                          className="mt-0.5 block text-[clamp(0.88rem,1.02vw,1.05rem)] font-medium"
+                          style={{ color: 'var(--text-primary)' }}
+                        >
+                          Harare Institute of Technology
+                        </span>
+                      </div>
+
+                      <div>
+                        <span
+                          className="block font-mono text-[10px] tracking-[0.18em] uppercase"
+                          style={{ color: 'var(--text-muted)' }}
+                        >
+                          GCI World Cohort
+                        </span>
+                        <span
+                          className="mt-0.5 block text-[clamp(0.88rem,1.02vw,1.05rem)] font-semibold"
+                          style={{ color: 'var(--accent-secondary)' }}
+                        >
+                          September 2025
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      className="mt-3.5 flex items-center gap-2.5 border-t pt-3"
+                      style={{ borderColor: 'var(--card-border)' }}
+                    >
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-md bg-black p-0.5">
+                        <img
+                          src="/images/aft-logo.png"
+                          alt="Afrainity Technologies"
+                          className="h-full w-full object-contain"
+                        />
+                      </span>
+                      <span
+                        className="text-xs font-medium tracking-tight sm:text-sm"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        CTO, Afrainity Technologies
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </motion.div>
             </div>
           </div>
@@ -199,9 +264,19 @@ export function SlideDeckContent({
         return (
           <div className="flex h-full w-full items-center px-[7vw]">
             <div className="w-full max-w-[54vw] min-w-[340px]">
-              <motion.p variants={itemVariants} className="slide-eyebrow mb-4">
-                What I&apos;ve Been Building
-              </motion.p>
+              <motion.div
+                variants={itemVariants}
+                className="mb-4 flex items-center gap-3"
+              >
+                <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-black p-1 shadow-sm">
+                  <img
+                    src="/images/aft-logo.png"
+                    alt="Afrainity Technologies"
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+                <p className="slide-eyebrow">What I&apos;ve Been Building</p>
+              </motion.div>
 
               <motion.h1
                 variants={itemVariants}
