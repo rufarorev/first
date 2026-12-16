@@ -130,6 +130,7 @@ function MorphingParticleCloud({
 
     const isSphere = slideIndex === 0 || slideIndex === 9
     const isCube = slideIndex === 1
+    const isProducts = slideIndex === 3
     const isFlow = slideIndex === 4
     const isOrbits = slideIndex === 6
     const isSpark = slideIndex === 8
@@ -139,6 +140,10 @@ function MorphingParticleCloud({
     const rotAngle = reducedMotion ? 0 : flowT * (slideIndex === 9 ? 0.14 : 0.11)
     const cosR = Math.cos(rotAngle)
     const sinR = Math.sin(rotAngle)
+
+    const prodAngle = reducedMotion ? 0 : flowT * 0.22
+    const cosP = Math.cos(prodAngle)
+    const sinP = Math.sin(prodAngle)
 
     const cubeAngleY = reducedMotion ? 0.45 : flowT * 0.18
     const cubeAngleX = reducedMotion ? 0.22 : Math.sin(flowT * 0.25) * 0.12 + 0.22
@@ -171,6 +176,14 @@ function MorphingParticleCloud({
         tx = 2.25 + rx
         ty = -0.08 + ry
         tz = 0.2 + rz
+      } else if (isProducts) {
+        const dx = tx - 3.75
+        const dz = tz
+        tx = 3.75 + (dx * cosP + dz * sinP)
+        tz = -dx * sinP + dz * cosP
+        if (!reducedMotion) {
+          ty += Math.sin(time * 1.1 + i * 0.03) * 0.028
+        }
       } else if (isFlow && i >= 1380 && !reducedMotion) {
         const shiftedX = ((tx + 5.2 + flowT * 1.95) % 10.4) - 5.2
         const wave = Math.sin(shiftedX * 0.72 + time * 1.8) * 0.14

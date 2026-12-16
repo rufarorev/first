@@ -54,8 +54,8 @@ export const CAMERA_TARGETS: readonly CameraTarget[] = [
   { position: [-0.35, 0.65, 8.1], lookAt: [0.35, -0.05, 0.0] },
   // 3: Key lesson — branching beams to 5 proposal nodes
   { position: [0.0, 0.25, 9.0], lookAt: [0.2, -0.35, 0.0] },
-  // 4: What I've been building — stylised school campus on right/lower-right
-  { position: [-0.9, 1.15, 8.6], lookAt: [0.55, -0.35, 0.0] },
+  // 4: What I've been building — sleek dual-product sculpture on the clean right stage
+  { position: [0.0, 0.25, 9.2], lookAt: [0.0, 0.0, 0.0] },
   // 5: Where GCI shows up — 3 glowing sequential rings
   { position: [0.0, 0.55, 9.1], lookAt: [0.0, -0.35, 0.0] },
   // 6: Our edge — rising bar/line chart from grid floor
@@ -290,20 +290,22 @@ function buildBranchingFormation(): FormationData {
 }
 
 /**
- * Slide 4: Stylised school building / campus made of light
+ * Slide 4: Sleek dual-product architectural sculpture (Mutumwa AI + Dzidzo SMS)
+ * Positioned cleanly on the right stage (x = 3.75) so left headline & product cards have zero overlap.
  */
 function buildSchoolCampusFormation(): FormationData {
   const positions = new Float32Array(PARTICLE_COUNT * 3)
   const colors = new Float32Array(PARTICLE_COUNT * 3)
   const sizes = new Float32Array(PARTICLE_COUNT)
   const rng = createRng(404)
+  const tmpColor = new THREE.Color()
 
-  const ox = 2.05
-  const oy = -1.15
-  const oz = 0.15
+  const cx = 3.75
+  const baseY = -1.75
+  const cz = 0.0
 
   let idx = 0
-  const pushPoint = (
+  const push = (
     x: number,
     y: number,
     z: number,
@@ -312,107 +314,87 @@ function buildSchoolCampusFormation(): FormationData {
     size: number,
   ) => {
     if (idx >= PARTICLE_COUNT) return
-    positions[idx * 3] = x + ox
-    positions[idx * 3 + 1] = y + oy
-    positions[idx * 3 + 2] = z + oz
+    positions[idx * 3] = x + cx
+    positions[idx * 3 + 1] = y + baseY
+    positions[idx * 3 + 2] = z + cz
     setColor(colors, idx, c, brightness)
     sizes[idx] = size
     idx++
   }
 
-  // Helper to sample surface of a hollow box (architectural walls)
-  const addBox = (
-    cx: number,
-    cy: number,
-    cz: number,
-    w: number,
-    h: number,
-    d: number,
-    count: number,
-    color: THREE.Color,
-  ) => {
-    for (let i = 0; i < count; i++) {
-      const face = Math.floor(rng() * 5) // front, back, left, right, top
-      let x = cx + (rng() - 0.5) * w
-      let y = cy + (rng() - 0.5) * h
-      let z = cz + (rng() - 0.5) * d
-      if (face === 0) z = cz + d / 2
-      else if (face === 1) z = cz - d / 2
-      else if (face === 2) x = cx - w / 2
-      else if (face === 3) x = cx + w / 2
-      else y = cy + h / 2
-      pushPoint(x, y, z, color, 0.92 + rng() * 0.25, 0.85 + rng() * 0.5)
-    }
+  // Primary tall spire (Dzidzo SMS — right/center, scaling upward)
+  const primaryX = 0.55
+  const primaryZ = 0.15
+  const primaryH = 3.65
+  for (let i = 0; i < 1450; i++) {
+    const t = i / 1450
+    const y = t * primaryH
+    // Double helix + subtle tapered architectural column
+    const strand = i % 2 === 0 ? 0 : Math.PI
+    const angle = t * Math.PI * 7.5 + strand + (rng() - 0.5) * 0.25
+    const r = (0.72 - t * 0.28) * (0.9 + rng() * 0.2)
+    const x = primaryX + Math.cos(angle) * r
+    const z = primaryZ + Math.sin(angle) * r
+    tmpColor.copy(C_DEEP_BLUE).lerp(t > 0.72 ? C_AMBER : C_CYAN, t)
+    push(x, y, z, tmpColor, 1.0 + t * 0.35, 0.85 + rng() * 0.65)
   }
 
-  // Central main academic hall
-  addBox(0, 0.95, 0, 2.0, 1.9, 1.35, 900, C_CYAN)
-  // Left classroom wing
-  addBox(-1.75, 0.65, -0.15, 1.5, 1.3, 1.05, 620, C_SKY)
-  // Right classroom wing
-  addBox(1.75, 0.65, -0.15, 1.5, 1.3, 1.05, 620, C_SKY)
+  // Secondary spire (Mutumwa AI — left-front companion pillar)
+  const secX = -0.95
+  const secZ = -0.25
+  const secH = 2.45
+  for (let i = 0; i < 950; i++) {
+    const t = i / 950
+    const y = t * secH
+    const strand = i % 2 === 0 ? 0 : Math.PI
+    const angle = -t * Math.PI * 5.5 + strand + (rng() - 0.5) * 0.28
+    const r = (0.54 - t * 0.18) * (0.88 + rng() * 0.22)
+    const x = secX + Math.cos(angle) * r
+    const z = secZ + Math.sin(angle) * r
+    tmpColor.copy(C_SKY).lerp(C_CYAN, t)
+    push(x, y, z, tmpColor, 0.88 + t * 0.25, 0.78 + rng() * 0.55)
+  }
 
-  // Pitched roof above central hall
+  // Graceful data bridge connecting the two product spires
   for (let i = 0; i < 420; i++) {
-    const side = rng() < 0.5 ? -1 : 1
-    const slopeT = rng()
-    const x = side * slopeT * 1.18
-    const y = 1.9 + (1 - slopeT) * 0.72
-    const z = (rng() - 0.5) * 1.48
-    pushPoint(x, y, z, C_ICE, 1.15, 0.95)
+    const t = i / 420
+    const x = secX + (primaryX - secX) * t
+    const z = secZ + (primaryZ - secZ) * t + Math.sin(t * Math.PI) * 0.35
+    const y = 1.15 + Math.sin(t * Math.PI) * 0.52 + (rng() - 0.5) * 0.12
+    tmpColor.copy(C_SKY).lerp(C_AMBER, t)
+    push(x, y, z, tmpColor, 1.15, 0.85 + rng() * 0.45)
   }
 
-  // Clock / light cupola tower at top center
-  addBox(0, 2.82, 0, 0.42, 0.45, 0.42, 160, C_AMBER)
-
-  // Glowing classroom windows (warm amber light accents on front facade)
-  const windowPositions: [number, number, number][] = [
-    [-2.1, 0.85, 0.4],
-    [-1.6, 0.85, 0.4],
-    [-2.1, 0.38, 0.4],
-    [-1.6, 0.38, 0.4],
-    [1.6, 0.85, 0.4],
-    [2.1, 0.85, 0.4],
-    [1.6, 0.38, 0.4],
-    [2.1, 0.38, 0.4],
-    [-0.55, 1.25, 0.7],
-    [0.0, 1.25, 0.7],
-    [0.55, 1.25, 0.7],
-    [-0.55, 0.68, 0.7],
-    [0.55, 0.68, 0.7],
-  ]
-  for (const [wx, wy, wz] of windowPositions) {
-    for (let k = 0; k < 28; k++) {
-      pushPoint(
-        wx + (rng() - 0.5) * 0.24,
-        wy + (rng() - 0.5) * 0.26,
-        wz + 0.02,
-        C_AMBER,
-        1.3,
-        1.15,
-      )
+  // 3 sleek ascending orbital growth halos around the primary spire
+  const ringHeights = [0.85, 1.95, 3.05]
+  const ringRadii = [1.32, 1.08, 0.82]
+  for (let rIdx = 0; rIdx < 3; rIdx++) {
+    const rh = ringHeights[rIdx]
+    const rr = ringRadii[rIdx]
+    const col = rIdx === 2 ? C_AMBER : C_CYAN
+    for (let j = 0; j < 260; j++) {
+      const a = (j / 260) * Math.PI * 2
+      const x = primaryX + Math.cos(a) * rr + (rng() - 0.5) * 0.05
+      const z = primaryZ + Math.sin(a) * rr + (rng() - 0.5) * 0.05
+      const y = rh + Math.sin(a * 2) * 0.06
+      push(x, y, z, col, 1.2, 0.85 + rng() * 0.4)
     }
   }
 
-  // Entrance archway + pillars
-  for (let p = -1; p <= 1; p += 2) {
-    for (let k = 0; k < 45; k++) {
-      pushPoint(p * 0.32, rng() * 0.9, 0.78, C_ICE, 1.15, 1.0)
-    }
-  }
-
-  // Illuminated campus courtyard & walkway grid
+  // Clean circular architectural base platform (no messy square grid)
   while (idx < PARTICLE_COUNT) {
-    const gx = (rng() - 0.5) * 6.4
-    const gz = (rng() - 0.32) * 3.8
-    const isPath = Math.abs(gx) < 0.42 && gz > 0.6
-    pushPoint(
-      gx,
+    const a = rng() * Math.PI * 2
+    const r = Math.sqrt(rng()) * 1.95
+    const isRingEdge = r > 1.75
+    const x = -0.05 + Math.cos(a) * r
+    const z = Math.sin(a) * r
+    push(
+      x,
       0.0,
-      gz,
-      isPath ? C_CYAN : C_DEEP_BLUE,
-      isPath ? 1.1 : 0.48,
-      isPath ? 0.95 : 0.65,
+      z,
+      isRingEdge ? C_CYAN : C_DEEP_BLUE,
+      isRingEdge ? 0.95 : 0.45,
+      isRingEdge ? 0.9 : 0.62,
     )
   }
 

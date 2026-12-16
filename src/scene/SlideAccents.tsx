@@ -192,103 +192,97 @@ function ProposalBranchesAccent({
   )
 }
 
-/** Slide 4: Architectural wireframe outline of the school campus */
+/** Slide 4: Sleek ascending orbital rings framing the two flagship product spires */
 function CampusOutlineAccent({
   slideIndex,
+  reducedMotion,
   isLight,
 }: {
   slideIndex: number
+  reducedMotion: boolean
   isLight: boolean
 }) {
   const { groupRef, opacityRef } = useSlideVisibility(3, slideIndex)
-  const matsRef = useRef<(THREE.LineBasicMaterial | null)[]>([])
+  const orbitGroupRef = useRef<THREE.Group>(null)
+  const matsRef = useRef<(THREE.MeshBasicMaterial | null)[]>([])
 
-  const geometries = useMemo(() => {
-    const mainHall = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.02, 1.92, 1.37))
-    const leftWing = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.52, 1.32, 1.07))
-    const rightWing = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.52, 1.32, 1.07))
-    const cupola = new THREE.EdgesGeometry(new THREE.BoxGeometry(0.44, 0.46, 0.44))
-    return { mainHall, leftWing, rightWing, cupola }
-  }, [])
-
-  const roofLines = useMemo(
-    () => [
-      [
-        [-1.18, 1.9, 0.74],
-        [0, 2.62, 0.74],
-        [1.18, 1.9, 0.74],
-      ] as [number, number, number][],
-      [
-        [-1.18, 1.9, -0.74],
-        [0, 2.62, -0.74],
-        [1.18, 1.9, -0.74],
-      ] as [number, number, number][],
-      [
-        [0, 2.62, -0.74],
-        [0, 2.62, 0.74],
-      ] as [number, number, number][],
-    ],
-    [],
-  )
-
-  useFrame(() => {
-    for (const mat of matsRef.current) {
-      if (mat) mat.opacity = opacityRef.current * (isLight ? 0.34 : 0.36)
+  useFrame((state) => {
+    const t = state.clock.elapsedTime
+    if (orbitGroupRef.current && !reducedMotion) {
+      orbitGroupRef.current.rotation.y = t * 0.22
+    }
+    for (let i = 0; i < matsRef.current.length; i++) {
+      const mat = matsRef.current[i]
+      if (mat) {
+        const base = i === 3 ? 0.24 : 0.45
+        mat.opacity = opacityRef.current * (isLight ? base * 0.9 : base)
+      }
     }
   })
 
+  const blend = isLight ? THREE.NormalBlending : THREE.AdditiveBlending
+
   return (
-    <group ref={groupRef} position={[2.05, -1.15, 0.15]}>
-      <lineSegments geometry={geometries.mainHall} position={[0, 0.95, 0]}>
-        <lineBasicMaterial
-          ref={(el) => {
-            matsRef.current[0] = el
-          }}
-          color={isLight ? '#0369a1' : '#22d3ee'}
-          transparent
-          opacity={0}
-        />
-      </lineSegments>
-      <lineSegments geometry={geometries.leftWing} position={[-1.75, 0.65, -0.15]}>
-        <lineBasicMaterial
-          ref={(el) => {
-            matsRef.current[1] = el
-          }}
-          color={isLight ? '#0f172a' : '#38bdf8'}
-          transparent
-          opacity={0}
-        />
-      </lineSegments>
-      <lineSegments geometry={geometries.rightWing} position={[1.75, 0.65, -0.15]}>
-        <lineBasicMaterial
-          ref={(el) => {
-            matsRef.current[2] = el
-          }}
-          color={isLight ? '#0f172a' : '#38bdf8'}
-          transparent
-          opacity={0}
-        />
-      </lineSegments>
-      <lineSegments geometry={geometries.cupola} position={[0, 2.82, 0]}>
-        <lineBasicMaterial
-          ref={(el) => {
-            matsRef.current[3] = el
-          }}
-          color={isLight ? '#d97706' : '#fbbf24'}
-          transparent
-          opacity={0}
-        />
-      </lineSegments>
-      {roofLines.map((pts, i) => (
-        <Line
-          key={`${i}-${isLight ? 'l' : 'd'}`}
-          points={pts}
-          color={isLight ? '#0f172a' : '#e0f2fe'}
-          lineWidth={1.3}
-          transparent
-          opacity={slideIndex === 3 ? (isLight ? 0.4 : 0.45) : 0}
-        />
-      ))}
+    <group ref={groupRef} position={[3.75, -1.75, 0]}>
+      <group ref={orbitGroupRef}>
+        {/* Primary Dzidzo SMS ascending rings */}
+        <mesh position={[0.55, 0.85, 0.15]} rotation={[Math.PI / 2 + 0.12, 0, 0.08]}>
+          <torusGeometry args={[1.32, 0.015, 12, 72]} />
+          <meshBasicMaterial
+            ref={(el) => {
+              matsRef.current[0] = el
+            }}
+            color={isLight ? '#0284c7' : '#22d3ee'}
+            transparent
+            opacity={0}
+            blending={blend}
+            depthWrite={false}
+          />
+        </mesh>
+
+        <mesh position={[0.55, 1.95, 0.15]} rotation={[Math.PI / 2 - 0.1, 0, -0.06]}>
+          <torusGeometry args={[1.08, 0.014, 12, 72]} />
+          <meshBasicMaterial
+            ref={(el) => {
+              matsRef.current[1] = el
+            }}
+            color={isLight ? '#0369a1' : '#38bdf8'}
+            transparent
+            opacity={0}
+            blending={blend}
+            depthWrite={false}
+          />
+        </mesh>
+
+        <mesh position={[0.55, 3.05, 0.15]} rotation={[Math.PI / 2 + 0.08, 0, 0.1]}>
+          <torusGeometry args={[0.82, 0.016, 12, 72]} />
+          <meshBasicMaterial
+            ref={(el) => {
+              matsRef.current[2] = el
+            }}
+            color={isLight ? '#d97706' : '#fbbf24'}
+            transparent
+            opacity={0}
+            blending={blend}
+            depthWrite={false}
+          />
+        </mesh>
+
+        {/* Clean circular base halo */}
+        <mesh position={[-0.05, 0.02, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.95, 0.012, 12, 96]} />
+          <meshBasicMaterial
+            ref={(el) => {
+              matsRef.current[3] = el
+            }}
+            color={isLight ? '#0f172a' : '#38bdf8'}
+            transparent
+            opacity={0}
+            blending={blend}
+            depthWrite={false}
+          />
+        </mesh>
+      </group>
     </group>
   )
 }
@@ -655,7 +649,11 @@ export function SlideAccents({ slideIndex, reducedMotion, theme }: SlideAccentsP
         reducedMotion={reducedMotion}
         isLight={isLight}
       />
-      <CampusOutlineAccent slideIndex={slideIndex} isLight={isLight} />
+      <CampusOutlineAccent
+        slideIndex={slideIndex}
+        reducedMotion={reducedMotion}
+        isLight={isLight}
+      />
       <ThreeRingsAccent slideIndex={slideIndex} reducedMotion={reducedMotion} isLight={isLight} />
       <ChartFloorAccent slideIndex={slideIndex} isLight={isLight} />
       <DualOrbitsAccent slideIndex={slideIndex} reducedMotion={reducedMotion} isLight={isLight} />

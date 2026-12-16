@@ -263,7 +263,7 @@ export function SlideDeckContent({
       case 3:
         return (
           <div className="flex h-full w-full items-center px-[7vw]">
-            <div className="w-full max-w-[54vw] min-w-[340px]">
+            <div className="w-full max-w-[50vw] min-w-[340px]">
               <motion.div
                 variants={itemVariants}
                 className="mb-4 flex items-center gap-3"
@@ -282,18 +282,20 @@ export function SlideDeckContent({
                 variants={itemVariants}
                 className="slide-h1 headline-legibility"
               >
-                CTO, <span className="text-accent">Afrainity Technologies</span>
+                CTO,
+                <br />
+                <span className="text-accent">Afrainity Technologies</span>
               </motion.h1>
 
               <motion.div
                 variants={itemVariants}
-                className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2"
+                className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2"
               >
                 {/* Mutumwa AI card */}
-                <div className="glass-card flex flex-col justify-between rounded-2xl p-6 opacity-85">
+                <div className="glass-card flex flex-col justify-between rounded-2xl p-6 sm:p-7">
                   <div className="flex items-center justify-between">
                     <span
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border"
+                      className="flex h-11 w-11 items-center justify-center rounded-xl border"
                       style={{
                         borderColor: 'var(--card-border)',
                         backgroundColor: isLight
@@ -305,21 +307,21 @@ export function SlideDeckContent({
                       <Building2 className="h-5 w-5" />
                     </span>
                     <span
-                      className="font-mono text-[11px] tracking-[0.2em] uppercase"
+                      className="font-mono text-[10px] font-medium tracking-[0.2em] uppercase"
                       style={{ color: 'var(--text-muted)' }}
                     >
                       Product 01
                     </span>
                   </div>
-                  <div className="mt-6">
+                  <div className="mt-7">
                     <h2
-                      className="font-display text-[clamp(1.35rem,1.75vw,2rem)] font-semibold tracking-tight"
+                      className="font-display text-[clamp(1.4rem,1.8vw,2.05rem)] font-bold tracking-tight"
                       style={{ color: 'var(--text-primary)' }}
                     >
                       Mutumwa AI
                     </h2>
                     <p
-                      className="mt-1.5 text-[clamp(0.95rem,1.05vw,1.1rem)]"
+                      className="mt-2 text-[clamp(0.95rem,1.05vw,1.1rem)] leading-relaxed"
                       style={{ color: 'var(--text-muted)' }}
                     >
                       Customer service platform
@@ -328,10 +330,10 @@ export function SlideDeckContent({
                 </div>
 
                 {/* Dzidzo SMS highlighted focus card */}
-                <div className="glass-card-highlight flex flex-col justify-between rounded-2xl p-6">
-                  <div className="flex items-center justify-between">
+                <div className="glass-card-highlight flex flex-col justify-between rounded-2xl p-6 sm:p-7">
+                  <div className="flex items-center justify-between gap-2">
                     <span
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border"
                       style={{
                         borderColor: isLight
                           ? 'rgba(2, 132, 199, 0.35)'
@@ -345,7 +347,7 @@ export function SlideDeckContent({
                       <GraduationCap className="h-5 w-5" />
                     </span>
                     <span
-                      className="rounded-full border px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.18em] uppercase"
+                      className="rounded-full border px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase"
                       style={{
                         borderColor: isLight
                           ? 'rgba(180, 83, 9, 0.32)'
@@ -359,15 +361,15 @@ export function SlideDeckContent({
                       Today&apos;s Focus
                     </span>
                   </div>
-                  <div className="mt-6">
+                  <div className="mt-7">
                     <h2
-                      className="font-display text-[clamp(1.4rem,1.85vw,2.15rem)] font-bold tracking-tight"
+                      className="font-display text-[clamp(1.45rem,1.9vw,2.15rem)] font-bold tracking-tight"
                       style={{ color: 'var(--text-primary)' }}
                     >
                       Dzidzo SMS
                     </h2>
                     <p
-                      className="mt-1.5 text-[clamp(0.95rem,1.08vw,1.15rem)] font-medium"
+                      className="mt-2 text-[clamp(0.95rem,1.08vw,1.15rem)] leading-relaxed font-medium"
                       style={{ color: 'var(--text-secondary)' }}
                     >
                       School management system
