@@ -653,7 +653,7 @@ function buildHorizonWaveFormation(): FormationData {
 }
 
 /**
- * Slide 9: Single bright pulsing point emitting new particles outward
+ * Slide 9: Video-friendly open-center golden-spiral halo framing the central call to action
  */
 function buildSparkCoreFormation(): FormationData {
   const positions = new Float32Array(PARTICLE_COUNT * 3)
@@ -662,31 +662,23 @@ function buildSparkCoreFormation(): FormationData {
   const rng = createRng(909)
   const tmpColor = new THREE.Color()
 
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
-    const u = rng()
-    const v = rng()
-    const theta = 2 * Math.PI * u
-    const phi = Math.acos(2 * v - 1)
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5))
 
-    if (i < 1600) {
-      // Intense concentrated glowing core
-      const r = Math.pow(rng(), 2.2) * 0.52
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta)
-      positions[i * 3 + 1] = r * Math.cos(phi) - 0.05
-      positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta) + 0.3
-      setColor(colors, i, r < 0.2 ? C_ICE : C_CYAN, 1.4)
-      sizes[i] = 1.05 + rng() * 0.85
-    } else {
-      // Radial streams bursting outward
-      const rayRadius = 0.65 + Math.pow(rng(), 0.72) * 5.2
-      positions[i * 3] = rayRadius * Math.sin(phi) * Math.cos(theta)
-      positions[i * 3 + 1] = rayRadius * Math.cos(phi) - 0.05
-      positions[i * 3 + 2] = rayRadius * Math.sin(phi) * Math.sin(theta) * 0.7
-      const t = Math.min(1, rayRadius / 5.5)
-      tmpColor.copy(C_CYAN).lerp(i % 4 === 0 ? C_AMBER : C_SKY, t)
-      setColor(colors, i, tmpColor, 1.15 - t * 0.45)
-      sizes[i] = 1.0 - t * 0.35 + rng() * 0.4
-    }
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const t = i / PARTICLE_COUNT
+    // Keep center (r < 2.15) clean so "Pick one problem. Start." is razor-sharp on video
+    const r = 2.15 + Math.pow(t, 0.78) * 3.15 + (rng() - 0.5) * 0.22
+    const theta = i * goldenAngle
+    const z = Math.sin(theta * 2.0 + t * 6.0) * 0.45 + (rng() - 0.5) * 0.25
+
+    positions[i * 3] = Math.cos(theta) * r
+    positions[i * 3 + 1] = Math.sin(theta) * r * 0.72
+    positions[i * 3 + 2] = z - 0.35
+
+    const norm = Math.min(1, (r - 2.15) / 3.15)
+    tmpColor.copy(C_CYAN).lerp(i % 5 === 0 ? C_AMBER : C_SKY, norm)
+    setColor(colors, i, tmpColor, 1.05 - norm * 0.32)
+    sizes[i] = 0.95 - norm * 0.25 + rng() * 0.35
   }
 
   return { positions, colors, sizes }

@@ -584,44 +584,13 @@ export function SlideDeckContent({
       default:
         return (
           <div className="flex h-full w-full flex-col items-center justify-center px-[7cqw] text-center">
-            <div className="text-veil flex max-w-[1160px] flex-col items-center rounded-3xl px-8 py-10">
-              <motion.p variants={itemVariants} className="slide-eyebrow mb-6">
-                GCI World · Class of 2026
-              </motion.p>
-
+            <div className="text-veil flex flex-col items-center rounded-3xl px-12 py-10">
               <motion.h1
                 variants={itemVariants}
                 className="slide-h1-hero headline-legibility"
               >
-                One dataset.
-                <br />
-                A thousand possibilities.
-                <br />
-                <span className="text-accent">Go find yours.</span>
+                Thank you<span className="text-accent">.</span>
               </motion.h1>
-
-              <motion.p
-                variants={itemVariants}
-                className="mt-9 text-[clamp(1.2rem,1.6cqw,1.75rem)] font-normal tracking-tight"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                Thank you, and congratulations.
-              </motion.p>
-
-              <motion.div
-                variants={itemVariants}
-                className="text-accent-secondary mt-6 flex items-center gap-3 font-mono text-xs font-medium tracking-[0.24em] uppercase"
-              >
-                <span
-                  className="h-px w-8 opacity-60"
-                  style={{ backgroundColor: 'var(--accent-secondary)' }}
-                />
-                <span>Rufaro Mugabe</span>
-                <span
-                  className="h-px w-8 opacity-60"
-                  style={{ backgroundColor: 'var(--accent-secondary)' }}
-                />
-              </motion.div>
             </div>
           </div>
         )

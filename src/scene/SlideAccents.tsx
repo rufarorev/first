@@ -581,7 +581,7 @@ function DualOrbitsAccent({
   )
 }
 
-/** Slide 9: Expanding ripple rings radiating from the central point */
+/** Slide 9: Two calm, gently breathing concentric halos (clean & flicker-free on video) */
 function SparkPulseAccent({
   slideIndex,
   reducedMotion,
@@ -596,27 +596,27 @@ function SparkPulseAccent({
 
   useFrame((state) => {
     const t = state.clock.elapsedTime
-    for (let i = 0; i < 3; i++) {
+    const baseRadii = [2.2, 3.25]
+    for (let i = 0; i < 2; i++) {
       const mesh = ringsRef.current[i]
       if (!mesh) continue
-      const phase = reducedMotion ? 0.35 + i * 0.25 : ((t * 0.42 + i / 3) % 1)
-      const scale = 0.45 + phase * 4.2
-      mesh.scale.setScalar(scale)
+      const breathe = reducedMotion ? 1 : 1 + Math.sin(t * 0.85 - i * 0.9) * 0.03
+      mesh.scale.set(baseRadii[i] * breathe, baseRadii[i] * 0.72 * breathe, 1)
       const mat = mesh.material as THREE.MeshBasicMaterial
-      mat.opacity = opacityRef.current * (1 - phase) * (isLight ? 0.36 : 0.45)
+      mat.opacity = opacityRef.current * (isLight ? 0.22 : 0.28)
     }
   })
 
   return (
-    <group ref={groupRef} position={[0, -0.05, 0.3]}>
-      {[0, 1, 2].map((i) => (
+    <group ref={groupRef} position={[0, 0, -0.35]}>
+      {[0, 1].map((i) => (
         <mesh
           key={i}
           ref={(el) => {
             ringsRef.current[i] = el
           }}
         >
-          <ringGeometry args={[0.97, 1.0, 64]} />
+          <ringGeometry args={[0.985, 1.0, 96]} />
           <meshBasicMaterial
             color={
               i === 1

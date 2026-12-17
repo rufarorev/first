@@ -208,19 +208,15 @@ function MorphingParticleCloud({
           tz = dx * sa + tz * ca
         }
       } else if (isSpark && !reducedMotion) {
-        if (i < 1600) {
-          const pulse = 1 + Math.sin(time * 3.0) * 0.16
-          tx *= pulse
-          ty = (ty + 0.05) * pulse - 0.05
-          tz = (tz - 0.3) * pulse + 0.3
-        } else {
-          const len = Math.sqrt(tx * tx + (ty + 0.05) * (ty + 0.05) + tz * tz) || 1
-          const expand = ((len + flowT * 0.78) % 5.2) + 0.45
-          const scale = expand / len
-          tx *= scale
-          ty = (ty + 0.05) * scale - 0.05
-          tz *= scale
-        }
+        // Smooth, video-friendly slow rotation + gentle breathing (no popping or modulo streaks)
+        const a = flowT * 0.14
+        const ca = Math.cos(a)
+        const sa = Math.sin(a)
+        const breathe = 1 + Math.sin(time * 0.85) * 0.035
+        const rx = (tx * ca - ty * sa) * breathe
+        const ry = (tx * sa + ty * ca) * breathe
+        tx = rx
+        ty = ry
       } else if (!reducedMotion) {
         ty += Math.sin(time * 0.8 + i * 0.07) * 0.035
       }
